@@ -1,0 +1,1145 @@
+
+/* -----------------
+   Optional smooth scaling
+   ----------------- */
+@media (hover: none) and (pointer: coarse) {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+  }
+}
+/* ----------------------
+   FULLY RESPONSIVE BODY
+------------------------ */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* consistent sizing */
+}
+
+/* Default padding for desktop nav */
+body {
+  padding-top: 60px; /* height of navbar on desktop */
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+
+.meet-me-page,
+.projects-section{
+  scroll-snap-align:start;
+}
+
+/* Tablet devices */
+@media (max-width: 1024px) {
+  body {
+    padding-top: 65px; /* slightly taller navbar on tablets */
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  body {
+    padding-top: 70px; /* taller navbar for mobile */
+  }
+}
+
+/* Small mobile / very narrow devices */
+@media (max-width: 480px) {
+  body {
+    padding-top: 75px; /* extra spacing for small screens */
+  }
+}
+
+.logo {
+  position: fixed;
+  top: 5px;
+  right: 10px;
+  width: clamp(90px, 18vw, 150px);
+  height: auto;
+  z-index: 999;
+}
+
+/* Update your CSS to group these styles */
+.welcome-text,
+.projects-text,
+.education-text,
+.experience-text, 
+.misc-text {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.831);
+  text-align: center;
+  pointer-events: none;
+  z-index: 30;
+  
+  /* Unified transition logic */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Welcome text is visible by default at the top */
+.welcome-text {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Use a single class to show any of them */
+.welcome-text.show,
+.projects-text.show,
+.education-text.show,
+.experience-text.show,
+.misc-text.show
+{
+  opacity: 1;
+  visibility: visible;
+}
+
+/* TOP NAV BAR */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+/* MENU LIST */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  padding: 0;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+/* LINKS */
+.nav-menu a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+/* HOVER UNDERLINE */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1.5px;
+  background: white;
+  transition: width 0.25s ease;
+}
+
+.nav-menu a:hover {
+  color: white;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* ACTIVE / CURRENT PAGE */
+.nav-menu a.active {
+  color: white;
+  font-weight: 500;
+  transform: translateY(-2px);
+}
+
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+.social-icons {
+  position: fixed;
+  bottom: 6px; /* sits below welcome text */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  z-index: 30;
+}
+
+.social-icons img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* invert ONLY webp icons */
+.social-icons img[src$=".webp"] {
+  filter: invert(1);
+}
+
+.social-icons img[src*="github"],
+.social-icons img[src*="linkedin"] {
+  filter: brightness(300%) contrast(1.4);
+  transform: scale(1.1);
+}
+
+.social-icons img[src*="linkedin"] {
+  transform: scale(1.55);
+}
+
+/* hover effect */
+.social-icons a:hover img {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.15);
+}
+
+.social-icons a:has(img[src*="github"]) {
+  margin-right: -12px;
+}
+
+.social-icons a:has(img[src*="insta"]) {
+  margin-left: -12px;
+}
+
+/* MAIN CARD */
+.main-card{
+  width:73vw;
+  height:70vh;
+
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+
+  background:black;
+  border-radius:20px;
+  overflow:hidden;
+  z-index:5;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.main-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: black;
+  color: white;
+}
+
+.card-front {
+  flex-direction: column;
+  text-align: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.card-front h2 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+}
+
+.card-front .hint {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  display: flex;
+}
+
+/* LEFT SIDE */
+.card-left {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-pic {
+  width: 90%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* RIGHT SIDE */
+.card-right {
+  width: 60%;
+  padding: 30px;
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TEXT STYLES */
+.name {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.subtitle {
+  margin-top: 5px;
+  opacity: 0.7;
+  letter-spacing: 1px;
+  
+}
+
+/* ABOUT */
+.about {
+  margin-top: -20px;
+  font-size: 1.0rem;
+  line-height: 1.0;
+}
+
+.highlight.bold {
+  font-weight: 600;
+}
+
+.signature {
+  margin-top: 0px;
+  display: flex;
+  justify-content: flex-end;
+  
+}
+
+.signature img {
+  width: 120px;
+  height: auto;
+  opacity: 0.9;
+  filter: brightness(1.4);
+}
+
+/* =================================================
+   MOBILE PORTFOLIO FIX (PHONES)
+================================================= */
+
+@media (max-width:768px){
+
+/* remove desktop navbar spacing */
+body{
+  padding-top:10px;
+}
+
+/* welcome text */
+.welcome-text{
+  bottom:70px;
+  font-size:0.9rem;
+}
+
+/* hide black navbar bar */
+.top-nav{
+  background:transparent;
+  height:auto;
+  justify-content:flex-start;
+  padding-left:15px;
+}
+
+/* hide menu initially */
+.nav-menu{
+  display:none;
+  position:fixed;
+  top:55px;
+  left:10px;
+  flex-direction:column;
+  gap:12px;
+  background:rgba(0,0,0,0.9);
+  padding:15px 20px;
+  border-radius:10px;
+}
+
+/* show when hamburger clicked */
+.nav-menu.show{
+  display:flex;
+}
+
+/* hamburger button */
+.hamburger{
+  display:block;
+  position:fixed;
+  top:5px;
+  left:15px;
+  font-size:1.5rem;
+  color:white;
+  cursor:pointer;
+  z-index:1000;
+}
+
+
+/* ================================
+   MOBILE CARD LAYOUT
+================================ */
+
+.main-card{
+  width:92vw;
+  height:68vh;
+  transform:translate(-50%,-50%);
+}
+
+/* make card scrollable */
+.card-back{
+  display:block;
+  overflow-y:auto;
+  padding:20px;
+}
+
+/* move image to top-left */
+.card-left{
+  display:block;
+  width:auto;
+  float:left;
+  margin-right:15px;
+}
+
+/* profile picture */
+.profile-pic{
+  width:150px;
+  height:auto;
+  border-radius:10px;
+}
+
+/* text area */
+.card-right{
+  width:100%;
+  padding:0;
+  display:block;
+}
+
+/* name */
+.name{
+  font-size:1.6rem;
+  margin-top:15px;
+}
+
+/* subtitle */
+.subtitle{
+  font-size:0.8rem;
+  opacity:0.7;
+  margin-bottom:12px;
+}
+
+/* description text */
+/* mobile layout fix */
+.about{
+  
+  margin-top:12px;
+  font-size:0.9rem;
+  line-height:1.5;
+}
+.signature{
+  text-align:center;
+}
+
+.signature img{
+  width:100px;
+}
+
+
+}
+.projects-section {
+  padding: 60px 20px;
+  background: transparent; /* allow grid background to show */
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.projects-section{
+  min-height:100vh;
+  padding:80px 40px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.projects-carousel{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 800px;
+}
+
+.projects-wrapper{
+  position:relative;
+  width:100%;
+  height:500px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  perspective:1200px;
+  transform-style:preserve-3d;
+
+  overflow:hidden;
+}
+
+.projects-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.project-card{
+  position:absolute;
+
+  width:300px;
+  height:450px;
+
+  background:black;
+  border-radius:20px;
+  padding:20px;
+
+  transition:transform 0.5s ease, opacity 0.5s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card:hover {
+  transform: scale(1) translateY(0px);
+}
+
+.project-card:hover{
+  transform: translateZ(120px) scale(1.05);
+}
+
+.project-img {
+  width: 100%;
+  height: 220px; 
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.project-title {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.carousel-arrow:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.left-arrow { left: 0; }
+.right-arrow { right: 0; }
+
+/* Mobile */
+/* Update the existing @media (max-width:768px) section */
+@media (max-width: 768px) {
+  /* Fix the wrapper height for smaller screens */
+  .projects-wrapper {
+    height: 480px; 
+    perspective: 1000px; /* Tighter perspective for mobile */
+  }
+
+  .project-card {
+    height: auto; /* Card ko allow karein ke wo text ke sath lamba ho sake */
+    min-height: 450px; 
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .project-img {
+    height: 140px; /* Image thodi choti kar di mobile ke liye */
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+  }
+  /* Adjust 3D offsets so side cards are visible but tucked behind */
+  .project-card.left {
+    transform: translateX(-150px) scale(0.75) rotateY(30deg) translateZ(-100px);
+    opacity: 0.6;
+    z-index: 2;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    
+    /* In lines ko remove karein ya reset karein */
+    display: block; 
+    -webkit-line-clamp: initial; 
+    overflow: visible; 
+    text-overflow: clip;
+    
+    margin-bottom: 10px;
+  }
+
+  
+  .project-card.right {
+    transform: translateX(150px) scale(0.75) rotateY(-30deg) translateZ(-100px);
+    opacity: 0.6;
+    z-index: 2;
+  }
+
+  .project-card.center {
+    transform: translateX(0) scale(1) rotateY(0deg) translateZ(50px);
+    z-index: 5;
+    opacity: 1;
+  }
+
+  /* Improve Arrow Visibility */
+  .carousel-arrow {
+    background: rgba(255, 255, 255, 0.25); /* Transparent white */
+    backdrop-filter: blur(1px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 14px;
+    font-size: 0.7rem;
+    z-index: 20; /* Ensure they stay on top */
+  }
+
+  /* Hide arrows if they overlap too much on tiny screens */
+  @media (max-width: 400px) {
+    .left-arrow { left: 5px; }
+    .right-arrow { right: 5px; }
+  }
+}
+.meet-me-page{
+  height:100vh;
+  position:relative;
+}
+
+.project-card.center{
+  transform:translateX(0px) scale(1.05) rotateY(0deg);
+  z-index:5;
+}
+
+.project-card.left{
+  transform:translateX(-320px) scale(0.9) rotateY(25deg);
+  z-index:2;
+}
+
+.project-card.right{
+  transform:translateX(320px) scale(0.9) rotateY(-25deg);
+  z-index:2;
+}
+
+.project-card.hidden-left{
+  transform:translateX(-600px) scale(0.8) rotateY(40deg);
+  
+}
+
+.project-card.hidden-right{
+  transform:translateX(600px) scale(0.8) rotateY(-40deg);
+ 
+}
+
+#gridCanvas{
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: black;
+  z-index: -1;
+}
+/* Add this to your main CSS */
+.projects-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible; /* 3D effect ke liye zaroori hai */
+}
+
+/* education-SECTION */
+.education-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: transparent;
+  padding: 60px 20px;
+}
+
+
+.education-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Simple gap between boxes */
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 600px;
+}
+
+.education-section ul li {
+  position: relative;
+  list-style: none;
+  width: 100%;
+  padding: 20px;
+  background: #0b0b0b; /* Dark theme consistent with Experience section */
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  transition: 0.3s ease;
+  cursor: default;
+}
+
+/* Subtle hover effect for interactivity */
+.education-section ul li:hover {
+  background: #121212;
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateX(5px);
+}
+
+.education-section ul li img {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: grayscale(20%);
+}
+
+.education-section ul li .content {
+  flex: 1;
+}
+
+.education-section ul li .content h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.education-section ul li .content p {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Mobile Fixes */
+@media (max-width: 600px) {
+  .education-section ul li {
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  .education-section ul li img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .education-section ul li .content h3 {
+    font-size: 1.05rem;
+  }
+}
+/* Tech stack container */
+.tech-stack {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Individual tech tags */
+.tech-stack span {
+  background: rgba(255, 255, 255, 0.15); /* light transparent grey */
+  color: rgba(255, 255, 255, 0.85);
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  font-weight: 500;
+  backdrop-filter: blur(6px); /* optional frosted effect */
+}
+
+.misc-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+
+/* Main board card */
+
+.basic-graffiti-card {
+  width: 90%;
+  max-width: 800px;
+  height: 500px;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  margin: 20px auto;
+  box-shadow: 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* Container */
+
+/* Container ko relative rakhein */
+.graffiti-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+  cursor: crosshair; /* User ko pata chale ke drawing ho sakti hai */
+}
+
+/* Canvas sabse peeche but interactive */
+#graffitiCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; 
+  touch-action: none;
+}
+
+/* Hint text ko canvas ke peeche ya pointer-events none karein */
+.graffiti-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* Taake clicks iske THROUGH canvas pe jayein */
+  z-index: 0; /* Sabse peeche */
+  text-align: center;
+  max-width: 70%;
+  opacity: 0.6;
+}
+
+/* Text boxes jo JS se create ho rahe hain */
+.graffiti-text {
+  position: absolute;
+  z-index: 10; /* Drawing ke upar taake typing nazar aaye */
+  background: transparent;
+  border: 1px dashed rgba(255,255,255,0.2); /* Optional: focus guide */
+  color: white;
+  outline: none;
+  padding: 2px;
+}
+
+/* Text layer (click area) */
+
+#textLayer{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  cursor:text;
+  overflow:hidden; 
+}
+
+/* Individual text boxes */
+
+.graffiti-text{
+  position:absolute;
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:16px;
+  font-family: system-ui, sans-serif;
+  outline:none;
+  min-width:20px;
+  max-width:200px;
+}
+
+/* Clear button */
+
+.clear-btn{
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  z-index:5;
+  padding:8px 14px;
+  border-radius:8px;
+  border:none;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  cursor:pointer;
+}
+
+.clear-btn:hover{
+  background:rgba(255,255,255,0.3);
+}
+.graffiti-hint{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight:300;
+  font-size:1rem;
+  color:rgba(255,255,255,0.65);
+  
+  text-align:center;
+  pointer-events:none;
+  z-index:4;
+
+  max-width:70%;
+}
+.graffiti-hint{
+  opacity:0.6;
+  transition:opacity 0.3s ease;
+}
+
+.basic-graffiti-card:hover .graffiti-hint{
+  opacity:0.85;
+}
+
+/* EXPERIENCE SECTION */
+
+/* --- EXPERIENCE SECTION --- */
+.experience-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0; /* Extra space for overall layout */
+}
+
+/* Main Card Container */
+.exp-scene {
+  width: 95%; 
+  max-width: 1000px;
+  height: 500px; /* Height thodi increase ki hai content accommodate karne ke liye */
+  display: flex;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: white;
+  overflow: hidden; 
+}
+
+/* --- LEFT SIDEBAR (Scrollable) --- */
+.exp-left {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0d0d;
+  overflow-y: auto; 
+  overflow-x: hidden;
+  flex-shrink: 0; /* Sidebar ko squeeze hone se rokta hai */
+}
+
+.exp-left input {
+  display: none;
+}
+
+.exp-left label {
+  padding: 18px;
+  cursor: pointer;
+  opacity: .5;
+  transition: .3s;
+  border-right: 4px solid transparent;
+  font-weight: 300;
+  letter-spacing: .5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-left label:hover {
+  opacity: 1;
+}
+
+.exp-left .exp-mini {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+/* --- RIGHT CONTENT (Fixed Logic) --- */
+.exp-right {
+  flex: 1;
+  position: relative;
+  overflow-y: auto; /* Allow scrolling for long descriptions */
+  overflow-x: hidden;
+  background: #0b0b0b;
+}
+
+.exp-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Height auto + min-height ensures scrolling works when text is long */
+  height: auto;
+  min-height: 100%; 
+  display: flex;
+  flex-direction: column;
+  /* alignment fix: Top-heavy layout ensures nothing gets cut at the top */
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden; /* Use visibility to prevent overlapping hidden text */
+  transform: translateY(20px);
+  transition: opacity .4s, transform .4s;
+  text-align: center;
+  padding: 40px; /* Essential padding for mobile and long text */
+  box-sizing: border-box;
+}
+
+.exp-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.exp-content p {
+  opacity: .8;
+  font-size: .95rem;
+  line-height: 1.6;
+  max-width: 550px; /* Paragraph width limit for better readability */
+}
+
+.exp-content span {
+  margin-top: 15px;
+  font-size: 14px;
+  opacity: .6;
+}
+
+/* --- CUSTOM SCROLLBARS (Thin & Clean) --- */
+.exp-left::-webkit-scrollbar, 
+.exp-right::-webkit-scrollbar {
+  width: 4px;
+}
+.exp-left::-webkit-scrollbar-thumb, 
+.exp-right::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+/* --- ACTIVE STATES LOGIC --- */
+#exp1:checked ~ .exp-right .c1,
+#exp2:checked ~ .exp-right .c2,
+#exp3:checked ~ .exp-right .c3,
+#exp4:checked ~ .exp-right .c4,
+.exp-scene:has(#exp1:checked) .exp-right .c1,
+.exp-scene:has(#exp2:checked) .exp-right .c2,
+.exp-scene:has(#exp3:checked) .exp-right .c3,
+.exp-scene:has(#exp4:checked) .exp-right .c4 {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  z-index: 5;
+}
+
+.exp-left:has(#exp1:checked) label[for="exp1"],
+.exp-left:has(#exp2:checked) label[for="exp2"],
+.exp-left:has(#exp3:checked) label[for="exp3"],
+.exp-left:has(#exp4:checked) label[for="exp4"] {
+  opacity: 1;
+  border-right: 4px solid white;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .exp-scene {
+    flex-direction: column;
+    height: 650px; /* Increased height for mobile content */
+  }
+
+  .exp-left {
+    width: 100%;
+    height: 140px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .exp-left label {
+    min-width: 160px;
+    border-right: none;
+    border-bottom: 3px solid transparent;
+    padding: 15px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .exp-left:has(#exp1:checked) label[for="exp1"],
+  .exp-left:has(#exp2:checked) label[for="exp2"],
+  .exp-left:has(#exp3:checked) label[for="exp3"],
+  .exp-left:has(#exp4:checked) label[for="exp4"] {
+    border-right: none;
+    border-bottom: 3px solid white;
+  }
+
+  .exp-content {
+    padding: 30px 20px;
+    justify-content: flex-start; /* Better for mobile scrolling */
+  }
+
+  .exp-content h2 {
+    font-size: 22px;
+  }
+}
