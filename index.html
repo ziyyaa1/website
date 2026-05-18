@@ -3,14 +3,11 @@
 <html lang="en">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta charset="UTF-8">
   <title>Zia's Portfolio.</title>
-
   <link rel="stylesheet" href="style.css">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
   <canvas id="gridCanvas"></canvas>
@@ -26,92 +23,49 @@
     <a href="mailto:aliz6@myumanitoba.ca" aria-label="Email">
       <img src="assets/mail.webp" alt="Email">
     </a>
-
     <a href="https://github.com/ziyyaa1" target="_blank" aria-label="GitHub">
       <img src="assets/github.png" alt="GitHub">
     </a>
-
     <a href="https://www.linkedin.com/in/zia-ali-a4b106248/" target="_blank" aria-label="LinkedIn">
       <img src="assets/linkedin.png" alt="LinkedIn">
     </a>
-
     <a href="https://www.instagram.com/zivyya/" target="_blank" aria-label="Instagram">
       <img src="assets/insta.webp" alt="Instagram">
     </a>
   </div>
-<div class="meet-me-page"></div>
-  <div class="main-card" onclick="this.classList.toggle('flipped')">
-  
-    <div class="card-inner">
 
-      <!-- FRONT (INTRO) -->
+  <div class="meet-me-page"></div>
+  <div class="main-card" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
       <div class="card-face card-front">
         <h2>Hi, I am Zia. Nice to e-meet you!!! &lt;3</h2>
         <p class="hint">*click to meet me!*</p>
       </div>
-
-      <!-- BACK (YOUR EXISTING CARD) -->
       <div class="card-face card-back">
-
-        <!-- LEFT SIDE -->
         <div class="card-left">
           <img src="assets/photo.jpg" alt="Zia" class="profile-pic">
         </div>
-
-        <!-- RIGHT SIDE -->
         <div class="card-right">
           <h1 class="name">Zia  M. Ali</h1>
           <p class="subtitle">CS Majors (Co-op) & Teaching Assistant @UManitoba | Web Application Developer Intern @AAFC | Ex- FAST NUCES</p>
-
           <div class="about">
-            <p>
-              I’m a <span class="highlight bold">Comp Sci major (Co-op)</span> with triple minors in 
-              <span class="highlight bold">Math</span>, 
-              <span class="highlight bold">Stats</span> & 
-              <span class="highlight bold">Econ</span> at the 
-              <span class="highlight underline">University of Manitoba, MB, Canada</span>.
-            </p>
-
-            <p>
-              Super passionate about <span class="highlight bold">tech</span>, 
-              <span class="highlight bold">coding</span>, 
-              <span class="highlight bold">AI/ML</span>, 
-              <span class="highlight bold">crypto</span>, 
-              <span class="highlight bold">quantitative computing</span> & all the other cool stuff.
-            </p>
-
-            <p>
-              This summer, I’m working my <span class="highlight bold">first internship</span> at 
-              <span class="highlight underline">Agriculture and Agri-Food Canada</span> as a 
-              <span class="highlight bold">Web Application Developer Intern</span>.  
-              I also <span class="highlight underline">TA introductory Comp Sci classes</span> at UofM, and I’m an 
-              <span class="highlight bold">Executive at UofM Tech & Innovation Club (UMTIC)</span> + 
-              <span class="highlight bold">Social Media Assistant at UofM Women in Comp Sci (UMWICS)</span>.
-            </p>
-
-            <p>
-              Outside campus, I work part-time as a <span class="highlight bold">Customer Service Associate at TJX Canada</span> 
-              (to learn people skills lol).
-            </p>
-
-            <p>
-              Hobbies? I <span class="highlight underline">volunteer with kids, animals, & the older generation</span>, 
-              love doing real-life side quests, and sometimes make YouTube videos. (scroll down to see more lol)
-            </p>
+            <p>I'm a <span class="highlight bold">Comp Sci major (Co-op)</span> with triple minors in <span class="highlight bold">Math</span>, <span class="highlight bold">Stats</span> & <span class="highlight bold">Econ</span> at the <span class="highlight underline">University of Manitoba, MB, Canada</span>.</p>
+            <p>Super passionate about <span class="highlight bold">tech</span>, <span class="highlight bold">coding</span>, <span class="highlight bold">AI/ML</span>, <span class="highlight bold">crypto</span>, <span class="highlight bold">quantitative computing</span> & all the other cool stuff.</p>
+            <p>This summer, I'm working my <span class="highlight bold">first internship</span> at <span class="highlight underline">Agriculture and Agri-Food Canada</span> as a <span class="highlight bold">Web Application Developer Intern</span>. I also <span class="highlight underline">TA introductory Comp Sci classes</span> at UofM, and I'm an <span class="highlight bold">Executive at UofM Tech & Innovation Club (UMTIC)</span> + <span class="highlight bold">Social Media Assistant at UofM Women in Comp Sci (UMWICS)</span>.</p>
+            <p>Hobbies? I <span class="highlight underline">volunteer with kids, animals, & the older generation</span>, love doing real-life side quests, and sometimes make YouTube videos. (scroll down to see more lol)</p>
           </div>
           <div class="signature">
-  <img src="assets/sign.png" alt="Zia Signature">
-</div>
+            <img src="assets/sign.png" alt="Zia Signature">
+          </div>
         </div>
-
-        
-
       </div>
     </div>
   </div>
-</div>
+
   <!-- HAMBURGER FOR MOBILE -->
-  <div class="hamburger" onclick="document.querySelector('.nav-menu').classList.toggle('show')">☰</div>
+  <div class="hamburger" id="hamburger" onclick="document.querySelector('.nav-menu').classList.toggle('show');this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
 
   <nav class="top-nav">
     <ul class="nav-menu">
@@ -119,587 +73,680 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#">Skills</a></li>
-      <li><a href="#">Certificates</a></li>
-      <li><a href="#">Life Updates</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
       <li><a href="#misc">Misc</a></li>
     </ul>
   </nav>
-  
-<!-- Projects Section (below main card) -->
-<section id="projects" class="projects-section">
 
-  <div class="projects-text">
-    Here’s the projects I’ve been building!
-  </div>
-
-  <div class="projects-carousel">
-    <button class="carousel-arrow left-arrow">&#8592;</button>
-
-    <div class="projects-wrapper">
-  <!-- Project 1 -->
-  <div class="project-card">
-    <img src="assets/project1.jpg" alt="Project 1" class="project-img">
-    <h3 class="project-title">Checkers-Quest</h3>
-    <p class="project-desc">
-      Turn-based checkers game with smooth gameplay, strategic challenges, and intuitive controls. Built game logic, rules, and visual feedback for a polished player experience, demonstrating algorithm design and C++ development.
-    </p>
-    <div class="tech-stack">
-      <span>C++</span>
-      <span>SFML</span>
-    </div>
-  </div>
-
-  <!-- Project 2 -->
-  <div class="project-card">
-    <img src="assets/project2.jpg" alt="Project 2" class="project-img">
-    <h3 class="project-title">Chat-with-Cat</h3>
-    <p class="project-desc">
-      Interactive game enabling users to chat with a virtual cat using NLP. Features dynamic movements, sounds, and animations responding to input, highlighting AI, event-driven programming, and user interaction design skills.
-    </p>
-    <div class="tech-stack">
-      <span>Java</span>
-      <span>NLP</span>
-      <span>OpenApache</span>
-      <span>Java Swing</span>
-    </div>
-  </div>
-
-  <!-- Project 3 -->
-  <div class="project-card">
-    <img src="assets/project3.jpg" alt="Project 3" class="project-img">
-    <h3 class="project-title">Toronto-City-Database</h3>
-    <p class="project-desc">
-      Interactive database modeling Toronto’s Airbnb ecosystem with 10M+ rows. Connected listings, hosts, guests, reviews, attractions, and crime data to uncover insights. Built with MSSQL and Java CLI for dynamic data processing and consistency.
-    </p>
-    <div class="tech-stack">
-      <span>MSSQL</span>
-      <span>Java</span>
-    </div>
-  </div>
-
-  <!-- Project 4 -->
-  <div class="project-card">
-    <img src="assets/project4.jpg" alt="Project 4" class="project-img">
-    <h3 class="project-title">MoneyTalks</h3>
-    <p class="project-desc">
-      Offline-first expense tracker making personal finance simple and stress-free. Users log daily expenses locally with privacy and clarity. Built with Java, Android SDK, and AndroidX libraries, focusing on usability and smooth UX.
-    </p>
-    <div class="tech-stack">
-      <span>Java</span>
-      <span>Android SDK</span>
-      <span>AndroidX</span>
-    </div>
-  </div>
-
-  <!-- Project 5 -->
-  <div class="project-card">
-    <img src="assets/project5.jpg" alt="Project 5" class="project-img">
-    <h3 class="project-title">CyberCity</h3>
-    <p class="project-desc">
-      Responsive portfolio showcasing projects, blogs, and accomplishments. Integrated a Cyberpunk City-style pixel game for interactive exploration, demonstrating front-end development and creative web design.
-    </p>
-    <div class="tech-stack">
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>Phaser 2</span>
-    </div>
-  </div>
-
-  <!-- Project 6 -->
-  <div class="project-card">
-    <img src="assets/project7.jpg" alt="Project 6" class="project-img">
-    <h3 class="project-title">ThreadTalk</h3>
-    <p class="project-desc">
-      Built a multithreaded HTTP/1.1 server handling multiple clients simultaneously. Developed a dynamic web interface with HTML, CSS, and JavaScript for authentication and real-time messaging.
-    </p>
-    <div class="tech-stack">
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>Python</span>
-      <span>Multithreading</span>
-    </div>
-  </div>
-
-  <!-- Project 7 -->
-  <div class="project-card">
-    <img src="assets/project6.jpg" alt="Project 7" class="project-img">
-    <h3 class="project-title">MapDemic</h3>
-    <p class="project-desc">
-      Interactive web platform visualizing COVID-19 data on dynamic maps. Offers real-time updates and sleek filters for global and regional trends. Combines Python backend with React frontend for engaging, accessible data exploration.
-    </p>
-    <div class="tech-stack">
-      <span>Python</span>
-      <span>React</span>
-      <span>JavaScript</span>
-      <span>HTML</span>
-      <span>CSS</span>
-    </div>
-  </div>
-</div>
-
-    <button class="carousel-arrow right-arrow">&#8594;</button>
-  </div>
-
-  
-</section>
-
-<section id="experience" class="experience-section">
-
-<div class="experience-text">
-Work, internships & cool stuff I’ve done!
-</div>
-
-<div class="exp-scene">
-
-<div class="exp-left">
-
-  <input type="radio" name="exp" id="exp1" checked>
-  <label for="exp1">
-    AAFC Internship
-    <span class="exp-mini">Web Application Developer</span>
-  </label>
-
-  <input type="radio" name="exp" id="exp2">
-  <label for="exp2">
-    Teaching Assistant
-    <span class="exp-mini">University of Manitoba</span>
-  </label>
-
-  <input type="radio" name="exp" id="exp3">
-  <label for="exp2">
-    Teaching Assistant
-    <span class="exp-mini">University of Manitoba</span>
-  </label>
-  <input type="radio" name="exp" id="exp4">
-  <label for="exp2">
-    Teaching Assistant
-    <span class="exp-mini">University of Manitoba</span>
-  </label>
-  <input type="radio" name="exp" id="exp5">
-  <label for="exp2">
-    Teaching Assistant
-    <span class="exp-mini">University of Manitoba</span>
-  </label>
-  <input type="radio" name="exp" id="exp6">
-  <label for="exp2">
-    Teaching Assistant
-    <span class="exp-mini">University of Manitoba</span>
-  </label>
-
-  <input type="radio" name="exp" id="exp7">
-  <label for="exp3">
-    TJX Canada
-    <span class="exp-mini">Customer Service Associate</span>
-  </label>
-
-  <input type="radio" name="exp" id="exp8">
-  <label for="exp4">
-    UMWICS
-    <span class="exp-mini">Social Media Assistant</span>
-  </label>
-
-</div>
-
-
-<div class="exp-right">
-
-<div class="exp-content c1">
-<h2>Web Application Developer Intern</h2>
-<p>Agriculture & Agri-Food Canada — building web tools and learning real government dev workflow.</p>
-<span>Summer 2026</span>
-</div>
-
-<div class="exp-content c2">
-<h2>Teaching Assistant</h2>
-<p>Helping students understand programming concepts and assisting professors with coursework.</p>
-<span>University of Manitoba • 2025–2026</span>
-</div>
-<div class="exp-content c3">
-<h2>Teaching Assistant</h2>
-<p>Helping students understand programming concepts and assisting professors with coursework.</p>
-<span>University of Manitoba • 2025–2026</span>
-</div>
-<div class="exp-content c4">
-<h2>Teaching Assistant</h2>
-<p>Helping students understand programming concepts and assisting professors with coursework.</p>
-<span>University of Manitoba • 2025–2026</span>
-</div>
-<div class="exp-content c5">
-<h2>Teaching Assistant</h2>
-<p>Helping students understand programming concepts and assisting professors with coursework.</p>
-<span>University of Manitoba • 2025–2026</span>
-</div>
-<div class="exp-content c6">
-<h2>Teaching Assistant</h2>
-<p>Helping students understand programming concepts and assisting professors with coursework.</p>
-<span>University of Manitoba • 2025–2026</span>
-</div>
-
-<div class="exp-content c7">
-<h2>Customer Service Associate</h2>
-<p>Worked in a fast-paced retail environment, improving communication and teamwork skills.</p>
-<span>TJX Canada • Part-Time</span>
-</div>
-
-<div class="exp-content c8">
-<h2>Social Media Assistant</h2>
-<p>Managing posts, engagement and design for Women in Computer Science community.</p>
-<span>UMWICS • 2025–Present</span>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<section id="education" class="education-section">
-  <div class="education-text">
-  Degrees, courses & things I’ve learned.
-</div>
-  <ul>
-    <li style="--i:1;">
-      <img src="https://i.postimg.cc/ZRCLqjNq/user-img1.jpg" alt="Company Logo">
-      <div class="content">
-        <h3>Web Application Developer Intern</h3>
-        <p>Agriculture & Agri-Food Canada | Summer 2026</p>
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="projects-text">Here's the projects I've been building!</div>
+    <div class="projects-carousel">
+      <button class="carousel-arrow left-arrow">&#8592;</button>
+      <div class="projects-wrapper">
+        <div class="project-card">
+          <img src="assets/project1.jpg" alt="Project 1" class="project-img">
+          <h3 class="project-title">Checkers-Quest</h3>
+          <p class="project-desc">Turn-based checkers game with smooth gameplay, strategic challenges, and intuitive controls. Built game logic, rules, and visual feedback for a polished player experience, demonstrating algorithm design and C++ development.</p>
+          <div class="tech-stack"><span>C++</span><span>SFML</span></div>
+        </div>
+        <div class="project-card">
+          <img src="assets/project2.jpg" alt="Project 2" class="project-img">
+          <h3 class="project-title">Chat-with-Cat</h3>
+          <p class="project-desc">Interactive game enabling users to chat with a virtual cat using NLP. Features dynamic movements, sounds, and animations responding to input, highlighting AI, event-driven programming, and user interaction design skills.</p>
+          <div class="tech-stack"><span>Java</span><span>NLP</span><span>OpenApache</span><span>Java Swing</span></div>
+        </div>
+        <div class="project-card">
+          <img src="assets/project3.jpg" alt="Project 3" class="project-img">
+          <h3 class="project-title">Toronto-City-Database</h3>
+          <p class="project-desc">Interactive database modeling Toronto's Airbnb ecosystem with 10M+ rows. Connected listings, hosts, guests, reviews, attractions, and crime data to uncover insights. Built with MSSQL and Java CLI.</p>
+          <div class="tech-stack"><span>MSSQL</span><span>Java</span></div>
+        </div>
+        <div class="project-card">
+          <img src="assets/project4.jpg" alt="Project 4" class="project-img">
+          <h3 class="project-title">MoneyTalks</h3>
+          <p class="project-desc">Offline-first expense tracker making personal finance simple and stress-free. Users log daily expenses locally with privacy and clarity. Built with Java and Android SDK.</p>
+          <div class="tech-stack"><span>Java</span><span>Android SDK</span><span>AndroidX</span></div>
+        </div>
+        <div class="project-card">
+          <img src="assets/project5.jpg" alt="Project 5" class="project-img">
+          <h3 class="project-title">CyberCity</h3>
+          <p class="project-desc">Responsive portfolio showcasing projects, blogs, and accomplishments. Integrated a Cyberpunk City-style pixel game for interactive exploration.</p>
+          <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Phaser 2</span></div>
+        </div>
+        <div class="project-card">
+          <img src="assets/project7.jpg" alt="Project 6" class="project-img">
+          <h3 class="project-title">ThreadTalk</h3>
+          <p class="project-desc">Built a multithreaded HTTP/1.1 server handling multiple clients simultaneously. Developed a dynamic web interface for authentication and real-time messaging.</p>
+          <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Multithreading</span></div>
+        </div>
+        <div class="project-card">
+          <img src="assets/project6.jpg" alt="Project 7" class="project-img">
+          <h3 class="project-title">MapDemic</h3>
+          <p class="project-desc">Interactive web platform visualizing COVID-19 data on dynamic maps. Offers real-time updates and sleek filters for global and regional trends.</p>
+          <div class="tech-stack"><span>Python</span><span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+        </div>
       </div>
-    </li>
-    <li style="--i:2;">
-      <img src="https://i.postimg.cc/C1XsnDCs/user-img2.jpg" alt="Company Logo">
-      <div class="content">
-        <h3>Teaching Assistant</h3>
-        <p>University of Manitoba | 2025–2026</p>
+      <button class="carousel-arrow right-arrow">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="experience-section">
+    <div class="experience-text">Work, internships & cool stuff I've done!</div>
+    <div class="exp-scene">
+      <div class="exp-left">
+        <input type="radio" name="exp" id="exp1" checked>
+        <label for="exp1">AAFC Internship<span class="exp-mini">Web Application Developer</span></label>
+        <input type="radio" name="exp" id="exp2">
+        <label for="exp2">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
+        <input type="radio" name="exp" id="exp3">
+        <label for="exp3">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
+        <input type="radio" name="exp" id="exp4">
+        <label for="exp4">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
+        <input type="radio" name="exp" id="exp5">
+        <label for="exp5">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
+        <input type="radio" name="exp" id="exp6">
+        <label for="exp6">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
+        <input type="radio" name="exp" id="exp7">
+        <label for="exp7">TJX Canada<span class="exp-mini">Customer Service Associate</span></label>
+        <input type="radio" name="exp" id="exp8">
+        <label for="exp8">UMWICS<span class="exp-mini">Social Media Assistant</span></label>
       </div>
-    </li>
-    <li style="--i:3;">
-      <img src="https://i.postimg.cc/qqKXsRjV/user-img3.jpg" alt="Company Logo">
-      <div class="content">
-        <h3>Customer Service Associate</h3>
-        <p>TJX Canada | Part-Time</p>
+      <div class="exp-right">
+        <div class="exp-content c1"><h2>Web Application Developer Intern</h2><p>Agriculture & Agri-Food Canada — building web tools and learning real government dev workflow.</p><span>Summer 2026</span></div>
+        <div class="exp-content c2"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
+        <div class="exp-content c3"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
+        <div class="exp-content c4"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
+        <div class="exp-content c5"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
+        <div class="exp-content c6"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
+        <div class="exp-content c7"><h2>Customer Service Associate</h2><p>Worked in a fast-paced retail environment, improving communication and teamwork skills.</p><span>TJX Canada • Part-Time</span></div>
+        <div class="exp-content c8"><h2>Social Media Assistant</h2><p>Managing posts, engagement and design for Women in Computer Science community.</p><span>UMWICS • 2025–Present</span></div>
       </div>
-    </li>
-    <li style="--i:4;">
-      <img src="https://i.postimg.cc/QNKbG4s4/user-img4.jpg" alt="Company Logo">
-      <div class="content">
-        <h3>Social Media Assistant</h3>
-        <p>UMWICS | 2025–Present</p>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="education-section">
+    <div class="education-text">Degrees, courses & things I've learned.</div>
+    <ul>
+      <li style="--i:1;"><img src="https://i.postimg.cc/ZRCLqjNq/user-img1.jpg" alt="Company Logo"><div class="content"><h3>Web Application Developer Intern</h3><p>Agriculture & Agri-Food Canada | Summer 2026</p></div></li>
+      <li style="--i:2;"><img src="https://i.postimg.cc/C1XsnDCs/user-img2.jpg" alt="Company Logo"><div class="content"><h3>Teaching Assistant</h3><p>University of Manitoba | 2025–2026</p></div></li>
+      <li style="--i:3;"><img src="https://i.postimg.cc/qqKXsRjV/user-img3.jpg" alt="Company Logo"><div class="content"><h3>Customer Service Associate</h3><p>TJX Canada | Part-Time</p></div></li>
+      <li style="--i:4;"><img src="https://i.postimg.cc/QNKbG4s4/user-img4.jpg" alt="Company Logo"><div class="content"><h3>Social Media Assistant</h3><p>UMWICS | 2025–Present</p></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section id="skills" class="skills-section">
+    <div class="skills-text">Things I build with & love learning.</div>
+    <div class="skills-mega-card">
+      <div class="skills-category">
+        <span class="skills-cat-label">Languages</span>
+        <div class="skills-logos">
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><span>Python</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><span>Java</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"><span>C++</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><span>JavaScript</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript"><span>TypeScript</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R"><span>R</span></div>
+        </div>
       </div>
-    </li>
-  </ul>
-</section>
+      <div class="skills-divider"></div>
+      <div class="skills-category">
+        <span class="skills-cat-label">Web & Frameworks</span>
+        <div class="skills-logos">
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"><span>React</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"><span>HTML5</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"><span>CSS3</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node"><span>Node.js</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring"><span>Spring</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask"><span>Flask</span></div>
+        </div>
+      </div>
+      <div class="skills-divider"></div>
+      <div class="skills-category">
+        <span class="skills-cat-label">Data & Cloud</span>
+        <div class="skills-logos">
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><span>MySQL</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"><span>MongoDB</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><span>Docker</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"><span>Linux</span></div>
+          <div class="skill-logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure"><span>Azure</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="misc" class="misc-section">
+  <!-- ===== CERTIFICATES SECTION ===== -->
+  <section id="certificates" class="certificates-section">
+    <div class="certificates-text">Stuff I got certified in!</div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-accent"></div>
+        <div class="cert-icon">🎓</div>
+        <div class="cert-body"><h3>Google Data Analytics</h3><p>Google • Coursera</p><span class="cert-date">2024</span></div>
+        <div class="cert-badge">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-accent"></div>
+        <div class="cert-icon">🤖</div>
+        <div class="cert-body"><h3>Machine Learning Specialization</h3><p>DeepLearning.AI • Coursera</p><span class="cert-date">2024</span></div>
+        <div class="cert-badge">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-accent"></div>
+        <div class="cert-icon">☁️</div>
+        <div class="cert-body"><h3>AWS Cloud Practitioner</h3><p>Amazon Web Services</p><span class="cert-date">2023</span></div>
+        <div class="cert-badge">Verified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-accent"></div>
+        <div class="cert-icon">💻</div>
+        <div class="cert-body"><h3>Full Stack Web Development</h3><p>The Odin Project</p><span class="cert-date">2023</span></div>
+        <div class="cert-badge">Completed</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-accent"></div>
+        <div class="cert-icon">📊</div>
+        <div class="cert-body"><h3>Python for Data Science</h3><p>IBM • Coursera</p><span class="cert-date">2023</span></div>
+        <div class="cert-badge">Verified</div>
+      </div>
+      <div class="cert-card cert-add">
+        <div class="cert-icon">✨</div>
+        <div class="cert-body"><h3>More coming soon</h3><p>Always learning!</p></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="misc-text">
-    Thanks for staying back. Hope you enjoyed it!
-  </div>
+  <!-- ===== MISC / THE WALL SECTION ===== -->
+  <section id="misc" class="misc-section">
+    <div class="misc-text">Thanks for staying back. Hope you enjoyed it!</div>
 
-  <!-- Graffiti Board -->
-  <div class="basic-graffiti-card">
+    <!-- macOS-style wall screen -->
+    <div class="wall-mac-window">
 
-    <div id="graffiti-board" class="graffiti-container">
-
-      <!-- Drawing layer -->
-      <canvas id="graffitiCanvas"></canvas>
-
-      <!-- Text layer -->
-      <div id="textLayer"></div>
-
-      <!-- Hint text -->
-      <div class="graffiti-hint">
-        Your turn! Sign your name, scribble a doodle, say hi or just mark some love on my portfolio before you go! 💌
+      <!-- Title bar -->
+      <div class="wall-mac-titlebar">
+        <div class="mac-dots">
+          <span class="mac-dot red"></span>
+          <span class="mac-dot yellow"></span>
+          <span class="mac-dot green"></span>
+        </div>
+        <span class="wall-mac-title">leave your mark on my graffiti wall.</span>
+        <span class="wall-count" id="wallCount">loading...</span>
       </div>
 
-      
-        
-      <!-- Clear button -->
-      <button class="clear-btn" onclick="clearGraffiti()">Clear Board</button>
+      <!-- Main screen: canvas + posted doodles live here -->
+      <div class="wall-screen" id="wallScreen">
+        <!-- Drawing canvas -->
+        <canvas id="wallCanvas"></canvas>
+        <!-- Temp text inputs -->
+        <div id="wallMessages"></div>
+        <!-- Centered hint -->
+        <div class="wall-screen-hint" id="wallHint">
+          <p>Your turn! Sign your name, scribble a doodle, say hi or just mark some love on my portfolio before you go!💌</p>
+        </div>
+        <!-- Posted doodles strip (inside screen) -->
+        <div class="wall-posts-strip" id="wallPostsStrip"></div>
+      </div>
 
+      <!-- macOS dock toolbar -->
+      <div class="wall-dock">
+        <div class="dock-inner">
+          <!-- Tool group -->
+          <div class="dock-group">
+            <button class="dock-btn active" id="toolDraw" title="Draw">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            </button>
+            <button class="dock-btn" id="toolText" title="Text">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </button>
+          </div>
+
+          <div class="dock-sep"></div>
+
+          <!-- Color swatches -->
+          <div class="dock-group">
+            <button class="swatch active" style="background:#ffffff" data-color="#ffffff" title="White"></button>
+            <button class="swatch" style="background:#ff6b9d" data-color="#ff6b9d" title="Pink"></button>
+            <button class="swatch" style="background:#ffd166" data-color="#ffd166" title="Yellow"></button>
+            <button class="swatch" style="background:#06d6a0" data-color="#06d6a0" title="Green"></button>
+            <button class="swatch" style="background:#74b3ce" data-color="#74b3ce" title="Blue"></button>
+            <button class="swatch" style="background:#c77dff" data-color="#c77dff" title="Purple"></button>
+          </div>
+
+          <div class="dock-sep"></div>
+
+          <!-- Brush size -->
+          <div class="dock-group dock-brush">
+            <svg width="12" height="12" viewBox="0 0 12 12" style="opacity:0.4"><circle cx="6" cy="6" r="2" fill="white"/></svg>
+            <input type="range" id="brushSize" min="1" max="18" value="3" class="brush-slider" title="Brush size">
+            <svg width="16" height="16" viewBox="0 0 16 16" style="opacity:0.4"><circle cx="8" cy="8" r="6" fill="white"/></svg>
+          </div>
+
+          <div class="dock-sep"></div>
+
+          <!-- Actions -->
+          <div class="dock-group">
+            <button class="dock-btn dock-action" id="clearMineBtn" title="Clear canvas">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+            <button class="dock-btn dock-post" id="postBtn" title="Post to Wall">
+              Post ✦
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-
-  </div>
-
-</section>
+  </section>
 
 </body>
 </html>
+
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  // --- SELECTORS ---
-  const wrapper = document.querySelector('.projects-wrapper');
-  const leftArrow = document.querySelector('.left-arrow');
-  const rightArrow = document.querySelector('.right-arrow');
-  const meetLink = document.querySelector('.nav-menu a[href="index.html"]');
-  const projectLink = document.querySelector('.nav-menu a[href="#projects"]');
-  const educationLink = document.querySelector('.nav-menu a[href="#education"]');
-  const experienceLink = document.querySelector('.nav-menu a[href="#experience"]'); // ADDED
-  const miscLink = document.querySelector('.nav-menu a[href="#misc"]');
+// ─── PERSISTENT WALL ───────────────────────────────────────────────────────────
+// Uses localStorage as the primary store.
+// To make it truly cross-visitor persistent, swap the db* functions below
+// with real Supabase calls (just add your SUPABASE_URL and SUPABASE_KEY).
+// ──────────────────────────────────────────────────────────────────────────────
 
-  const projectSection = document.querySelector('#projects');
-  const experienceSection = document.querySelector('#experience'); // ADDED
-  const educationSection = document.querySelector('#education');
-  const miscSection = document.querySelector('#misc');
+const SUPABASE_URL = ''; // 'https://xxxx.supabase.co'
+const SUPABASE_KEY = ''; // anon public key
 
-  const welcomeText = document.querySelector('.welcome-text');
-  const projectsText = document.querySelector('.projects-text');
-  const experienceText = document.querySelector('.experience-text'); // ADDED
-  const educationText = document.querySelector('.education-text');
-  const miscText = document.querySelector('.misc-text');
+let wallPosts = [];
+let currentColor = '#ffffff';
+let currentTool = 'draw';
+let drawing = false;
+let lastX = 0, lastY = 0;
+let brushSize = 3;
 
-  const cards = document.querySelectorAll(".project-card");
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function getVisitorId() {
+  let id = localStorage.getItem('zia_visitor_id');
+  if (!id) { id = genId(); localStorage.setItem('zia_visitor_id', id); }
+  return id;
+}
+const visitorId = getVisitorId();
+
+// ── DB helpers (Supabase or localStorage fallback) ────────────────────────────
+async function dbFetch() {
+  if (SUPABASE_URL) {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/wall_posts?select=*&order=created_at.desc&limit=100`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+      });
+      if (r.ok) return r.json();
+    } catch {}
+  }
+  try { return JSON.parse(localStorage.getItem('zia_wall_posts') || '[]'); } catch { return []; }
+}
+async function dbInsert(post) {
+  if (SUPABASE_URL) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/wall_posts`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(post)
+      }); return;
+    } catch {}
+  }
+  const posts = await dbFetch();
+  posts.unshift(post);
+  localStorage.setItem('zia_wall_posts', JSON.stringify(posts.slice(0, 80)));
+}
+async function dbDelete(id) {
+  if (SUPABASE_URL) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/wall_posts?id=eq.${id}`, {
+        method: 'DELETE',
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+      }); return;
+    } catch {}
+  }
+  const posts = await dbFetch();
+  localStorage.setItem('zia_wall_posts', JSON.stringify(posts.filter(p => p.id !== id)));
+}
+
+function timeAgo(iso) {
+  const d = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(d / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+
+// ── DOM Ready ─────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+
+  // NAV selectors
+  const navLinks = {
+    meet: document.querySelector('.nav-menu a[href="index.html"]'),
+    projects: document.querySelector('.nav-menu a[href="#projects"]'),
+    experience: document.querySelector('.nav-menu a[href="#experience"]'),
+    education: document.querySelector('.nav-menu a[href="#education"]'),
+    skills: document.querySelector('.nav-menu a[href="#skills"]'),
+    certs: document.querySelector('.nav-menu a[href="#certificates"]'),
+    misc: document.querySelector('.nav-menu a[href="#misc"]'),
+  };
+  const sections = {
+    projects: document.querySelector('#projects'),
+    experience: document.querySelector('#experience'),
+    education: document.querySelector('#education'),
+    skills: document.querySelector('#skills'),
+    certs: document.querySelector('#certificates'),
+    misc: document.querySelector('#misc'),
+  };
+  const sectionTexts = {
+    welcome: document.querySelector('.welcome-text'),
+    projects: document.querySelector('.projects-text'),
+    experience: document.querySelector('.experience-text'),
+    education: document.querySelector('.education-text'),
+    skills: document.querySelector('.skills-text'),
+    certs: document.querySelector('.certificates-text'),
+    misc: document.querySelector('.misc-text'),
+  };
+
+  // Smooth scroll + close menu
+  Object.values(navLinks).forEach(link => {
+    if (!link) return;
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+        document.querySelector('.nav-menu').classList.remove('show');
+        document.getElementById('hamburger').classList.remove('open');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const menu = document.querySelector('.nav-menu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('show') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('show');
+      ham.classList.remove('open');
+    }
+  });
+
+  // Scroll highlight
+  window.addEventListener('scroll', () => {
+    const tp = window.innerHeight / 2;
+    const order = [
+      { sec: sections.misc,       text: sectionTexts.misc,       link: navLinks.misc },
+      { sec: sections.certs,      text: sectionTexts.certs,      link: navLinks.certs },
+      { sec: sections.skills,     text: sectionTexts.skills,     link: navLinks.skills },
+      { sec: sections.education,  text: sectionTexts.education,  link: navLinks.education },
+      { sec: sections.experience, text: sectionTexts.experience, link: navLinks.experience },
+      { sec: sections.projects,   text: sectionTexts.projects,   link: navLinks.projects },
+    ];
+    Object.values(sectionTexts).forEach(t => { if (t) { t.style.opacity='0'; t.style.visibility='hidden'; t.classList.remove('show'); } });
+    Object.values(navLinks).forEach(l => { if (l) l.classList.remove('active'); });
+    let found = false;
+    for (const { sec, text, link } of order) {
+      if (!found && sec && sec.getBoundingClientRect().top <= tp) {
+        if (text) { text.style.opacity='1'; text.style.visibility='visible'; text.classList.add('show'); }
+        if (link) link.classList.add('active');
+        found = true;
+      }
+    }
+    if (!found) {
+      if (sectionTexts.welcome) { sectionTexts.welcome.style.opacity='1'; sectionTexts.welcome.style.visibility='visible'; sectionTexts.welcome.classList.add('show'); }
+      if (navLinks.meet) navLinks.meet.classList.add('active');
+    }
+  });
+
+  // Grid canvas
+  const gridCanvas = document.getElementById('gridCanvas');
+  const gCtx = gridCanvas.getContext('2d');
+  let gridSize = 40, hover = null;
+  function resizeGrid() {
+    gridCanvas.width = window.innerWidth;
+    gridCanvas.height = window.innerHeight;
+    gridSize = window.innerWidth <= 480 ? 15 : window.innerWidth <= 768 ? 20 : window.innerWidth <= 1024 ? 30 : 40;
+  }
+  window.addEventListener('resize', () => { resizeGrid(); drawGrid(); });
+  resizeGrid();
+  function drawGrid() {
+    gCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+    for (let x = 0; x < gridCanvas.width; x += gridSize) {
+      for (let y = 0; y < gridCanvas.height; y += gridSize) {
+        if (hover && hover.x >= x && hover.x < x+gridSize && hover.y >= y && hover.y < y+gridSize) {
+          gCtx.fillStyle = 'rgba(100,100,100,0.45)';
+          gCtx.fillRect(x, y, gridSize, gridSize);
+        }
+        gCtx.strokeStyle = 'rgba(255,255,255,0.2)';
+        gCtx.strokeRect(x, y, gridSize, gridSize);
+      }
+    }
+  }
+  drawGrid();
+  gridCanvas.addEventListener('mousemove', e => { hover = {x:e.clientX,y:e.clientY}; drawGrid(); });
+  gridCanvas.addEventListener('mouseleave', () => { hover = null; drawGrid(); });
+
+  // Carousel
+  const cards = document.querySelectorAll('.project-card');
   let current = 2;
-
-  // --- CAROUSEL LOGIC ---
   function updateCarousel() {
     cards.forEach((card, i) => {
-      card.classList.remove("center", "left", "right", "hidden-left", "hidden-right");
-      if (i === current) card.classList.add("center");
-      else if (i === current - 1) card.classList.add("left");
-      else if (i === current + 1) card.classList.add("right");
-      else if (i < current) card.classList.add("hidden-left");
-      else card.classList.add("hidden-right");
+      card.classList.remove('center','left','right','hidden-left','hidden-right');
+      if (i === current) card.classList.add('center');
+      else if (i === current-1) card.classList.add('left');
+      else if (i === current+1) card.classList.add('right');
+      else if (i < current) card.classList.add('hidden-left');
+      else card.classList.add('hidden-right');
     });
   }
   updateCarousel();
+  document.querySelector('.left-arrow').addEventListener('click', () => { if (current > 0) { current--; updateCarousel(); } });
+  document.querySelector('.right-arrow').addEventListener('click', () => { if (current < cards.length-1) { current++; updateCarousel(); } });
 
-  leftArrow.addEventListener("click", () => { if (current > 0) { current--; updateCarousel(); } });
-  rightArrow.addEventListener("click", () => { if (current < cards.length - 1) { current++; updateCarousel(); } });
+  // ── WALL CANVAS ────────────────────────────────────────────────────────────
+  const wallScreen = document.getElementById('wallScreen');
+  const wallCanvas = document.getElementById('wallCanvas');
+  const wCtx = wallCanvas.getContext('2d');
 
-  // --- SMOOTH SCROLL ---
-  [educationLink, projectLink, experienceLink, miscLink].forEach(link => { // ADDED experienceLink
-    if (link) {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href');
-        document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
-      });
-    }
+  function initWallCanvas() {
+    const w = wallScreen.offsetWidth || 800;
+    const h = wallScreen.offsetHeight || 460;
+    // preserve drawing
+    const tmp = document.createElement('canvas');
+    tmp.width = wallCanvas.width; tmp.height = wallCanvas.height;
+    tmp.getContext('2d').drawImage(wallCanvas, 0, 0);
+    wallCanvas.width = w; wallCanvas.height = h;
+    wCtx.drawImage(tmp, 0, 0);
+  }
+  setTimeout(initWallCanvas, 100);
+  window.addEventListener('resize', initWallCanvas);
+
+  function getWallPos(e) {
+    const r = wallCanvas.getBoundingClientRect();
+    const cx = e.clientX ?? (e.touches?.[0]?.clientX ?? 0);
+    const cy = e.clientY ?? (e.touches?.[0]?.clientY ?? 0);
+    return { x: cx-r.left, y: cy-r.top };
+  }
+
+  function hideHint() {
+    const h = document.getElementById('wallHint');
+    if (h) h.style.opacity = '0';
+  }
+
+  // Tool toggles
+  document.getElementById('toolDraw').addEventListener('click', () => {
+    currentTool = 'draw';
+    document.getElementById('toolDraw').classList.add('active');
+    document.getElementById('toolText').classList.remove('active');
+    wallScreen.style.cursor = 'crosshair';
+  });
+  document.getElementById('toolText').addEventListener('click', () => {
+    currentTool = 'text';
+    document.getElementById('toolText').classList.add('active');
+    document.getElementById('toolDraw').classList.remove('active');
+    wallScreen.style.cursor = 'text';
   });
 
-  // --- GRID CANVAS LOGIC ---
-  const canvas = document.getElementById("gridCanvas");
-  const ctx = canvas.getContext("2d");
-  let size = 40;
-  let offsetY = 0;
-  let hover = null;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    if (window.innerWidth <= 480) size = 15;
-    else if (window.innerWidth <= 768) size = 20;
-    else if (window.innerWidth <= 1024) size = 30;
-    else size = 40;
-  }
-  window.addEventListener("resize", resize);
-  resize();
-
-  canvas.addEventListener("mousemove", (e) => { hover = { x: e.clientX, y: e.clientY }; });
-  canvas.addEventListener("mouseleave", () => hover = null);
-
-  function drawGrid() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (let x = 0; x < canvas.width; x += size) {
-      for (let y = 0; y < canvas.height; y += size) {
-        let yPos = y + offsetY;
-        if (hover && hover.x >= x && hover.x < x + size && hover.y >= yPos && hover.y < yPos + size) {
-          ctx.fillStyle = "rgba(100,100,100,0.5)";
-          ctx.fillRect(x, yPos, size, size);
-        }
-        ctx.strokeStyle = "rgba(255,255,255,0.35)";
-        ctx.strokeRect(x, yPos, size, size);
-      }
-    }
-    offsetY += 0.5;
-    if (offsetY >= size) offsetY = 0;
-    requestAnimationFrame(drawGrid);
-  }
-  drawGrid();
-
-  // --- SCROLL HIGHLIGHT ---
-  window.addEventListener('scroll', () => {
-    const projectRect = projectSection.getBoundingClientRect();
-    const experienceRect = experienceSection ? experienceSection.getBoundingClientRect() : null; // ADDED
-    const educationRect = educationSection.getBoundingClientRect();
-    const miscRect = miscSection ? miscSection.getBoundingClientRect() : null;
-
-    const triggerPoint = window.innerHeight / 2;
-
-    [welcomeText, projectsText, experienceText, educationText, miscText].forEach(t => { // ADDED experienceText
-      if (t) { 
-        t.classList.remove('show'); 
-        t.style.opacity = '0'; 
-        t.style.visibility = 'hidden'; 
-      }
+  document.querySelectorAll('.swatch').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+      currentColor = s.dataset.color;
     });
+  });
+  document.getElementById('brushSize').addEventListener('input', e => { brushSize = +e.target.value; });
 
-    [meetLink, projectLink, experienceLink, educationLink, miscLink].forEach(l => { // ADDED experienceLink
-      if (l) l.classList.remove('active'); 
-    });
+  // Draw events — mouse
+  wallCanvas.addEventListener('mousedown', e => {
+    if (currentTool !== 'draw') return;
+    drawing = true;
+    const p = getWallPos(e);
+    lastX = p.x; lastY = p.y;
+    wCtx.beginPath(); wCtx.moveTo(p.x, p.y);
+    hideHint();
+  });
+  window.addEventListener('mousemove', e => {
+    if (!drawing || currentTool !== 'draw') return;
+    const p = getWallPos(e);
+    wCtx.lineTo(p.x, p.y);
+    wCtx.strokeStyle = currentColor; wCtx.lineWidth = brushSize;
+    wCtx.lineCap = 'round'; wCtx.lineJoin = 'round';
+    wCtx.stroke(); lastX = p.x; lastY = p.y;
+  });
+  window.addEventListener('mouseup', () => { drawing = false; });
 
-    if (miscRect && miscRect.top <= triggerPoint) {
-      if (miscText) { miscText.classList.add('show'); miscText.style.opacity = '1'; miscText.style.visibility = 'visible'; }
-      if (miscLink) miscLink.classList.add('active');
+  // Draw events — touch
+  wallCanvas.addEventListener('touchstart', e => {
+    if (currentTool !== 'draw') return;
+    e.preventDefault(); drawing = true;
+    const p = getWallPos(e); lastX = p.x; lastY = p.y;
+    wCtx.beginPath(); wCtx.moveTo(p.x, p.y); hideHint();
+  }, { passive: false });
+  window.addEventListener('touchmove', e => {
+    if (!drawing || currentTool !== 'draw') return;
+    e.preventDefault();
+    const p = getWallPos(e);
+    wCtx.lineTo(p.x, p.y);
+    wCtx.strokeStyle = currentColor; wCtx.lineWidth = brushSize;
+    wCtx.lineCap = 'round'; wCtx.lineJoin = 'round';
+    wCtx.stroke(); lastX = p.x; lastY = p.y;
+  }, { passive: false });
+  window.addEventListener('touchend', () => { drawing = false; });
 
-    } else if (educationRect.top <= triggerPoint) {
-      if (educationText) { educationText.classList.add('show'); educationText.style.opacity = '1'; educationText.style.visibility = 'visible'; }
-      if (educationLink) educationLink.classList.add('active');
-
-    } else if (experienceRect && experienceRect.top <= triggerPoint) { // ADDED
-      if (experienceText) { experienceText.classList.add('show'); experienceText.style.opacity = '1'; experienceText.style.visibility = 'visible'; }
-      if (experienceLink) experienceLink.classList.add('active');
-
-    } else if (projectRect.top <= triggerPoint) {
-      if (projectsText) { projectsText.classList.add('show'); projectsText.style.opacity = '1'; projectsText.style.visibility = 'visible'; }
-      if (projectLink) projectLink.classList.add('active');
-
-    } else {
-      if (welcomeText) { welcomeText.classList.add('show'); welcomeText.style.opacity = '1'; welcomeText.style.visibility = 'visible'; }
-      if (meetLink) meetLink.classList.add('active');
-    }
+  // Text tool — click on screen
+  wallScreen.addEventListener('click', e => {
+    if (currentTool !== 'text') return;
+    if (e.target.closest('.wall-posts-strip')) return; // don't trigger on posts
+    const r = wallScreen.getBoundingClientRect();
+    spawnTextInput(e.clientX - r.left, e.clientY - r.top);
+    hideHint();
   });
 
-
-
-  // --- GRAFFITI DOODLE LOGIC ---
-  const doodleCanvas = document.getElementById('graffitiCanvas');
-  const textLayer = document.getElementById('textLayer');
-  const permanentMessage = "Your turn! Sign your name... 💌"; 
-
-  let mouseMoved = false;
-
-  if (doodleCanvas) {
-    const doodleCtx = doodleCanvas.getContext('2d');
-    let drawing = false;
-
-    const resizeDoodle = () => {
-      doodleCanvas.width = doodleCanvas.offsetWidth;
-      doodleCanvas.height = doodleCanvas.offsetHeight;
-
-      const saved = localStorage.getItem('graffitiDrawing');
-
-      if(saved) {
-        const img = new Image();
-        img.src = saved;
-        img.onload = () => doodleCtx.drawImage(img, 0, 0);
+  function spawnTextInput(x, y) {
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'wall-text-input';
+    inp.style.cssText = `left:${x}px;top:${y}px;color:${currentColor};font-size:${Math.max(14, brushSize * 3)}px`;
+    inp.placeholder = 'type & Enter ↵';
+    document.getElementById('wallMessages').appendChild(inp);
+    inp.focus();
+    inp.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' && inp.value.trim()) {
+        wCtx.font = `${Math.max(14, brushSize * 3)}px DM Sans, sans-serif`;
+        wCtx.fillStyle = currentColor;
+        wCtx.fillText(inp.value.trim(), x, y + Math.max(14, brushSize * 3));
+        inp.remove();
       }
-    };
-
-    resizeDoodle();
-
-    const getPos = (e) => {
-      const rect = doodleCanvas.getBoundingClientRect();
-      const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
-      const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
-
-      return { 
-        x: clientX - rect.left, 
-        y: clientY - rect.top 
-      };
-    };
-
-    const startDraw = (e) => {
-      if (e.target.classList.contains('clear-btn')) return;
-
-      drawing = true;
-      mouseMoved = false;
-
-      const pos = getPos(e);
-
-      doodleCtx.beginPath();
-      doodleCtx.moveTo(pos.x, pos.y);
-    };
-
-    const drawDoodle = (e) => {
-      if (!drawing) return;
-
-      mouseMoved = true;
-
-      const pos = getPos(e);
-
-      doodleCtx.lineWidth = 2;
-      doodleCtx.lineCap = 'round';
-      doodleCtx.strokeStyle = '#ffffff';
-
-      doodleCtx.lineTo(pos.x, pos.y);
-      doodleCtx.stroke();
-    };
-
-    doodleCanvas.addEventListener('mousedown', startDraw);
-    window.addEventListener('mousemove', drawDoodle);
-
-    window.addEventListener('mouseup', () => { 
-      if(drawing) { 
-        drawing = false; 
-        localStorage.setItem('graffitiDrawing', doodleCanvas.toDataURL()); 
-      }
+      if (ev.key === 'Escape') inp.remove();
     });
-
-    doodleCanvas.addEventListener('touchstart', startDraw);
-
-    window.addEventListener('touchmove', (e) => { 
-      if(drawing) { 
-        e.preventDefault(); 
-        drawDoodle(e); 
-      } 
-    }, {passive: false});
-
-    window.addEventListener('touchend', () => { 
-      if(drawing) { 
-        drawing = false; 
-        localStorage.setItem('graffitiDrawing', doodleCanvas.toDataURL()); 
-      }
-    });
+    inp.addEventListener('blur', () => { setTimeout(() => { if (!inp.value.trim()) inp.remove(); }, 200); });
   }
 
-  // --- GRAFFITI TEXT BOX LOGIC ---
-  const board = document.getElementById("graffiti-board");
+  document.getElementById('clearMineBtn').addEventListener('click', () => {
+    wCtx.clearRect(0, 0, wallCanvas.width, wallCanvas.height);
+    document.getElementById('wallMessages').innerHTML = '';
+    const h = document.getElementById('wallHint');
+    if (h) h.style.opacity = '1';
+  });
 
-  if (board) {
-    board.addEventListener("click", (e) => {
+  document.getElementById('postBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('postBtn');
+    const pixels = wCtx.getImageData(0, 0, wallCanvas.width, wallCanvas.height).data;
+    const hasContent = pixels.some((v, i) => i % 4 === 3 && v > 0);
+    if (!hasContent) { btn.textContent = 'draw first ✍️'; setTimeout(() => btn.textContent = 'Post ✦', 1500); return; }
 
-      if (e.target.classList.contains("clear-btn") || mouseMoved) return;
+    btn.textContent = '...'; btn.disabled = true;
 
-      const text = document.createElement("input");
-      text.type = "text";
-      text.className = "graffiti-text";
+    const post = {
+      id: genId(), visitor_id: visitorId,
+      drawing: wallCanvas.toDataURL(),
+      created_at: new Date().toISOString()
+    };
 
-      const rect = board.getBoundingClientRect();
+    await dbInsert(post);
+    wallPosts = await dbFetch();
+    renderPosts();
 
-      text.style.left = (e.clientX - rect.left) + "px";
-      text.style.top = (e.clientY - rect.top) + "px";
+    wCtx.clearRect(0, 0, wallCanvas.width, wallCanvas.height);
+    document.getElementById('wallMessages').innerHTML = '';
+    const h = document.getElementById('wallHint');
+    if (h) h.style.opacity = '1';
 
-      board.appendChild(text);
+    btn.textContent = '✓ posted!';
+    setTimeout(() => { btn.textContent = 'Post ✦'; btn.disabled = false; }, 2000);
+  });
 
-      text.focus();
+  function renderPosts() {
+    const strip = document.getElementById('wallPostsStrip');
+    const cnt = document.getElementById('wallCount');
 
-      text.addEventListener('input', () => {
 
-        const allTexts = Array.from(document.querySelectorAll('.graffiti-text')).map(t => ({
-          val: t.value,
-          left: t.style.left,
-          top: t.style.top
-        }));
+    strip.innerHTML = wallPosts.map(post => {
+      const own = post.visitor_id === visitorId;
+      return `<div class="strip-post${own ? ' own' : ''}" data-id="${post.id}">
+        <img src="${post.drawing}" alt="doodle" loading="lazy">
+        ${own ? `<div class="strip-actions">
+          <button class="strip-btn edit-btn" data-id="${post.id}">✏️</button>
+          <button class="strip-btn delete-btn" data-id="${post.id}">✕</button>
+        </div>` : ''}
+        <span class="strip-time">${timeAgo(post.created_at)}</span>
+      </div>`;
+    }).join('');
 
-        localStorage.setItem('graffitiTextObjects', JSON.stringify(allTexts));
+    strip.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', async e => {
+        e.stopPropagation();
+        if (!confirm('delete your post?')) return;
+        await dbDelete(btn.dataset.id);
+        wallPosts = wallPosts.filter(p => p.id !== btn.dataset.id);
+        renderPosts();
       });
     });
+
+    strip.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', async e => {
+        e.stopPropagation();
+        const post = wallPosts.find(p => p.id === btn.dataset.id);
+        if (!post) return;
+        await dbDelete(btn.dataset.id);
+        wallPosts = wallPosts.filter(p => p.id !== btn.dataset.id);
+        const im = new Image(); im.src = post.drawing;
+        im.onload = () => { wCtx.clearRect(0,0,wallCanvas.width,wallCanvas.height); wCtx.drawImage(im,0,0); };
+        renderPosts();
+      });
+    });
+
+    if (cnt) cnt.textContent = `${wallPosts.length} mark${wallPosts.length!==1?'s':''} left ✦`;
   }
-});
 
-function clearGraffiti() {
+  async function initWall() {
+    wallPosts = await dbFetch();
+    renderPosts();
+  }
+  initWall();
 
-  const canvas = document.getElementById("graffitiCanvas");
-  const ctx = canvas.getContext("2d");
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  document.querySelectorAll(".graffiti-text").forEach(t => t.remove());
-
-  localStorage.removeItem("graffitiDrawing");
-  localStorage.removeItem("graffitiTextObjects");
-}
+}); // end DOMContentLoaded
 </script>
