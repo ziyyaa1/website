@@ -19,7 +19,7 @@ html, body {
 }
 
 body {
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
   background: black;
   color: white;
   padding-top: 60px;
@@ -53,6 +53,7 @@ body {
 .experience-text,
 .skills-text,
 .certificates-text,
+.blogs-text,
 .misc-text {
   position: fixed;
   bottom: 85px;
@@ -77,6 +78,7 @@ body {
 .experience-text.show,
 .skills-text.show,
 .certificates-text.show,
+.blogs-text.show,
 .misc-text.show {
   opacity: 1;
   visibility: visible;
@@ -247,11 +249,11 @@ body {
   will-change: transform;
   display: flex; flex-direction: column;
 }
-.project-card.center { transform: translateX(0) scale(1.05) rotateY(0deg); z-index: 5; opacity: 1; }
-.project-card.left { transform: translateX(-320px) scale(0.9) rotateY(25deg); z-index: 2; opacity: 0.7; }
-.project-card.right { transform: translateX(320px) scale(0.9) rotateY(-25deg); z-index: 2; opacity: 0.7; }
-.project-card.hidden-left { transform: translateX(-600px) scale(0.8) rotateY(40deg); opacity: 0; }
-.project-card.hidden-right { transform: translateX(600px) scale(0.8) rotateY(-40deg); opacity: 0; }
+.project-card.center { transform: translateX(0) scale(1.08) rotateY(0deg); z-index: 5; opacity: 1; }
+.project-card.left  { transform: translateX(-180px) scale(0.94) rotateY(18deg); z-index: 4; opacity: 0.82; }
+.project-card.right { transform: translateX(180px)  scale(0.94) rotateY(-18deg); z-index: 4; opacity: 0.82; }
+.project-card.hidden-left  { transform: translateX(-310px) scale(0.84) rotateY(32deg); z-index: 3; opacity: 0.4; }
+.project-card.hidden-right { transform: translateX(310px)  scale(0.84) rotateY(-32deg); z-index: 3; opacity: 0.4; }
 .project-img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 15px; flex-shrink: 0; }
 .project-title { font-size: 1.2rem; margin: 0 0 10px; }
 .project-desc { font-size: 0.88rem; opacity: 0.8; line-height: 1.5; flex: 1; overflow: hidden; }
@@ -367,7 +369,7 @@ body {
 .education-section ul li .content h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 5px; }
 .education-section ul li .content p { font-size: 0.9rem; opacity: 0.7; margin: 0; line-height: 1.4; }
 
-/* ── SKILLS ───────────────────────────────────────── */
+/* ── SKILLS — draggable logo playground ───────────── */
 .skills-section {
   min-height: 100vh;
   display: flex; flex-direction: column;
@@ -375,63 +377,166 @@ body {
   padding: 80px clamp(10px, 4vw, 40px);
 }
 
-.skills-mega-card {
+.skills-playground {
+  position: relative;
   width: 95%; max-width: 960px;
-  background: #0a0a0a;
-  border: 1px solid rgba(255,255,255,0.1);
+  height: clamp(380px, 55vh, 560px);
+  background: #080808;
+  border: 1px solid rgba(255,255,255,0.07);
   border-radius: 24px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.skills-playground-hint {
+  position: absolute; bottom: 18px; right: 22px;
+  font-size: 0.72rem; color: rgba(255,255,255,0.18);
+  letter-spacing: 0.5px; pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+}
+
+.skill-float {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: grab; touch-action: none;
+  transition: transform 0.18s, opacity 0.18s;
+  opacity: 0.7;
+  will-change: left, top;
+}
+.skill-float:hover { opacity: 1; }
+.skill-float:active { cursor: grabbing; }
+.skill-float img {
+  width: clamp(34px, 4.5vw, 50px);
+  height: clamp(34px, 4.5vw, 50px);
+  object-fit: contain; draggable: false;
+  filter: grayscale(15%);
+  transition: filter 0.2s;
+  pointer-events: none;
+}
+.skill-float:hover img { filter: grayscale(0%); }
+.skill-float span {
+  font-size: 0.65rem; color: rgba(255,255,255,0.45);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  white-space: nowrap; pointer-events: none;
+}
+
+/* ── BLOGS — macOS Finder ─────────────────────────── */
+.blogs-section {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 80px clamp(10px, 4vw, 40px);
+}
+
+.blogs-desktop {
+  width: 95%; max-width: 860px;
+  background: #070707;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 18px;
   padding: clamp(24px, 4vw, 48px);
-  display: flex; flex-direction: column; gap: 0;
+  display: flex; flex-wrap: wrap;
+  gap: 28px; align-items: flex-start;
+  min-height: 320px;
 }
 
-.skills-category {
-  display: flex; flex-direction: column; gap: 20px;
-  padding: 24px 0;
+/* Single folder */
+.blog-folder {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; cursor: default;
+  width: 90px; position: relative;
 }
-
-.skills-cat-label {
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  font-weight: 500;
-}
-
-.skills-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(16px, 3vw, 32px);
-  align-items: center;
-}
-
-.skill-logo-item {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  cursor: default;
-  transition: transform 0.25s, opacity 0.25s;
+.blog-folder-icon {
+  cursor: pointer;
+  transition: transform 0.18s, opacity 0.18s;
   opacity: 0.75;
 }
-.skill-logo-item:hover { transform: translateY(-4px) scale(1.1); opacity: 1; }
-.skill-logo-item img {
-  width: clamp(36px, 5vw, 52px);
-  height: clamp(36px, 5vw, 52px);
-  object-fit: contain;
-  filter: grayscale(20%);
-  transition: filter 0.25s;
-}
-.skill-logo-item:hover img { filter: grayscale(0%); }
-.skill-logo-item span {
+.blog-folder-icon:hover { transform: scale(1.08); opacity: 1; }
+.blog-folder-icon svg { display: block; }
+
+.blog-folder-name {
   font-size: 0.72rem;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.2px;
+  max-width: 88px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* Files inside folder — hidden until open */
+.blog-folder-files {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%; transform: translateX(-50%);
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 10px 8px;
+  z-index: 50;
+  min-width: 160px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+  flex-direction: column; gap: 4px;
+}
+.blog-folder.open .blog-folder-files { display: flex; }
+
+.blog-file {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 7px;
+  cursor: pointer; transition: background 0.15s;
+  white-space: nowrap;
+}
+.blog-file:hover { background: rgba(255,255,255,0.08); }
+.blog-file-name {
+  font-size: 0.75rem; color: rgba(255,255,255,0.7);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+}
+
+/* Blog viewer — modal window */
+.blog-viewer {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.65); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.blog-viewer.open { display: flex; }
+
+.blog-viewer-window {
+  width: min(640px, 92vw);
+  max-height: 80vh;
+  background: #101010;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+  display: flex; flex-direction: column;
+}
+
+.blog-viewer-titlebar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  background: #181818;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  user-select: none;
+}
+.blog-viewer-filename {
+  flex: 1; text-align: center;
+  font-size: 0.78rem; color: rgba(255,255,255,0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  letter-spacing: 0.2px;
+}
+
+.blog-viewer-body {
+  padding: 32px 36px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-size: 0.92rem; line-height: 1.75;
+  color: rgba(255,255,255,0.75);
   font-weight: 300;
-  letter-spacing: 0.3px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Menlo', monospace;
+  flex: 1;
 }
 
-.skills-divider {
-  width: 100%; height: 1px;
-  background: rgba(255,255,255,0.07);
-}
-
-/* ── CERTIFICATES ─────────────────────────────────── */
+/* ── CERTIFICATES — stacking slider ──────────────── */
 .certificates-section {
   min-height: 100vh;
   display: flex; flex-direction: column;
@@ -439,62 +544,85 @@ body {
   padding: 80px clamp(10px, 4vw, 40px);
 }
 
-.certs-grid {
-  width: 95%; max-width: 960px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: clamp(12px, 2vw, 20px);
+.certs-slider-wrap {
+  width: 95%; max-width: 520px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 40px;
 }
 
-.cert-card {
+.certs-stack {
   position: relative;
-  background: #0a0a0a;
+  width: 100%; height: 320px;
+}
+
+.cert-slide {
+  position: absolute;
+  inset: 0;
+  background: #0c0c0c;
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 18px;
-  padding: 28px 24px 24px;
-  display: flex; flex-direction: column; gap: 14px;
-  overflow: hidden;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-.cert-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255,255,255,0.22);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  padding: 40px 36px;
+  display: flex; flex-direction: column; gap: 10px;
+  cursor: default;
+  transform-origin: bottom left;
+  will-change: transform, opacity;
 }
 
-.cert-accent {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 3px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.04));
-}
-.cert-card:nth-child(1) .cert-accent { background: linear-gradient(90deg, #4285f4, #34a853, #fbbc05, #ea4335); }
-.cert-card:nth-child(2) .cert-accent { background: linear-gradient(90deg, #06bfff, #2d73ff); }
-.cert-card:nth-child(3) .cert-accent { background: linear-gradient(90deg, #ff9900, #ff6600); }
-.cert-card:nth-child(4) .cert-accent { background: linear-gradient(90deg, #e25c2f, #f9c34b); }
-.cert-card:nth-child(5) .cert-accent { background: linear-gradient(90deg, #006cac, #003f8a); }
+.cert-slide.active { cursor: default; }
 
-.cert-icon { font-size: 2rem; line-height: 1; }
-.cert-body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.cert-body h3 { font-size: 1rem; font-weight: 600; margin: 0; color: #fff; }
-.cert-body p { font-size: 0.82rem; opacity: 0.55; margin: 0; }
-.cert-date { font-size: 0.75rem; opacity: 0.4; letter-spacing: 0.5px; margin-top: 6px; }
-.cert-badge {
+.cert-slide-num {
+  font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); font-weight: 500;
+}
+
+.cert-slide-icon {
+  font-size: 1.6rem; color: rgba(255,255,255,0.15);
+  margin: 6px 0;
+}
+
+.cert-slide-title {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 600; color: #fff; margin: 0;
+  line-height: 1.3;
+}
+
+.cert-slide-issuer {
+  font-size: 0.85rem; color: rgba(255,255,255,0.45);
+  margin: 0; font-weight: 300;
+}
+
+.cert-slide-year {
+  font-size: 0.75rem; color: rgba(255,255,255,0.25);
+  margin-top: auto; letter-spacing: 1px;
+}
+
+.cert-slide-tag {
   align-self: flex-start;
-  font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase;
-  background: rgba(255,255,255,0.07);
-  color: rgba(255,255,255,0.5);
-  padding: 4px 10px; border-radius: 20px;
-  font-weight: 500;
+  font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.4); padding: 4px 12px;
+  border-radius: 20px;
 }
-.cert-add {
-  border-style: dashed;
-  border-color: rgba(255,255,255,0.1);
-  opacity: 0.55;
-  align-items: flex-start;
-  justify-content: center;
+
+.certs-nav {
+  display: flex; gap: 12px;
 }
-.cert-add:hover { opacity: 0.8; transform: translateY(-3px); }
+
+.certs-arrow {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6);
+  font-size: 1.1rem; cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.certs-arrow:hover {
+  background: rgba(255,255,255,0.12);
+  color: white; border-color: rgba(255,255,255,0.3);
+  transform: scale(1.1);
+}
 
 /* ── MISC / THE WALL ──────────────────────────────── */
 .misc-section {
@@ -574,18 +702,34 @@ body {
   pointer-events: all; z-index: 10; padding: 2px 4px;
 }
 
-/* Centered hint text in screen */
+/* Centered hint text in screen — always visible, sits above canvas */
 .wall-screen-hint {
   position: absolute; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   text-align: center; pointer-events: none;
-  z-index: 2; transition: opacity 0.5s;
+  z-index: 4;
 }
 .wall-screen-hint p {
-  
-  color: rgba(255,255,255,0.12);
+  margin: 5px 0;
+  color: rgba(255,255,255,0.13);
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-weight: 300; letter-spacing: 0.3px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
 }
-
+.wall-screen-hint p:first-child {
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  color: rgba(255,255,255,0.08);
+  font-weight: 600; letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.wall-screen-hint kbd {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px; padding: 1px 7px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 0.82em;
+  color: rgba(255,255,255,0.22);
+}
 
 /* Posts strip INSIDE the screen — horizontal scrollable row at bottom */
 .wall-posts-strip {
@@ -629,18 +773,29 @@ body {
 }
 
 .strip-actions {
-  position: absolute; top: 3px; right: 3px;
-  display: none; gap: 3px;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 5px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(2px);
+  border-radius: inherit;
 }
 .strip-post.own:hover .strip-actions { display: flex; }
 .strip-btn {
-  background: rgba(0,0,0,0.75); border: none;
-  border-radius: 4px; color: white; font-size: 0.65rem;
-  padding: 2px 5px; cursor: pointer; transition: background 0.15s;
-  font-family: inherit;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px; color: rgba(255,255,255,0.85);
+  font-size: 0.62rem; letter-spacing: 0.5px;
+  padding: 3px 10px; cursor: pointer;
+  transition: background 0.15s;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-weight: 500; text-transform: uppercase;
+  width: 60px; text-align: center;
 }
-.strip-btn:hover { background: rgba(255,255,255,0.2); }
-.delete-btn:hover { background: rgba(200,50,50,0.5) !important; }
+.strip-btn:hover { background: rgba(255,255,255,0.25); color: white; }
+.delete-btn:hover { background: rgba(200,50,50,0.6) !important; border-color: rgba(200,50,50,0.4) !important; }
 
 /* macOS dock */
 .wall-dock {
@@ -688,13 +843,15 @@ body {
 
 /* Color swatches in dock */
 .swatch {
-  width: 22px; height: 22px; border-radius: 50%;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--c, #fff);
   border: 2px solid transparent; cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s;
   flex-shrink: 0;
+  outline: none;
 }
-.swatch:hover { transform: scale(1.2) translateY(-2px); }
-.swatch.active { border-color: rgba(255,255,255,0.7); transform: scale(1.15); }
+.swatch:hover { transform: scale(1.25) translateY(-2px); }
+.swatch.active { box-shadow: 0 0 0 2px rgba(255,255,255,0.5); transform: scale(1.15); }
 
 /* Brush slider */
 .dock-brush { gap: 8px; }
@@ -754,7 +911,7 @@ body {
 
   /* Welcome text */
   .welcome-text, .projects-text, .education-text, .experience-text,
-  .skills-text, .certificates-text, .misc-text {
+  .skills-text, .certificates-text, .blogs-text, .misc-text {
     bottom: 72px; font-size: 0.82rem; white-space: normal;
     text-align: center; width: 90%; left: 50%;
   }
@@ -839,13 +996,18 @@ body {
   .education-section ul li { padding: 14px; gap: 12px; }
   .education-section ul li img { width: 44px; height: 44px; }
 
-  /* Skills */
-  .skills-mega-card { padding: 20px 16px; }
-  .skills-logos { gap: 16px; }
-  .skill-logo-item img { width: 36px; height: 36px; }
+  /* Skills playground */
+  .skills-playground { height: clamp(340px, 60vw, 440px); }
+  .skill-float img { width: 36px; height: 36px; }
 
   /* Certificates */
-  .certs-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .certs-stack { height: 290px; }
+  .cert-slide { padding: 28px 24px; }
+
+  /* Blogs */
+  .blogs-desktop { gap: 20px; padding: 24px 20px; min-height: 240px; }
+  .blog-folder { width: 76px; }
+  .blog-viewer-body { padding: 24px 20px; font-size: 0.85rem; }
 
   /* Wall dock */
   .wall-screen { height: clamp(280px, 55vw, 360px); }
@@ -863,13 +1025,15 @@ body {
   .social-icons { gap: 10px; bottom: 4px; }
   .social-icons img { height: 32px; }
 
-  .skills-logos { gap: 12px; }
-  .skill-logo-item img { width: 30px; height: 30px; }
-  .skill-logo-item span { font-size: 0.65rem; }
+  .skill-float img { width: 28px; height: 28px; }
+  .skill-float span { font-size: 0.6rem; }
 
-  .certs-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .cert-card { padding: 20px 16px 18px; }
-  .cert-body h3 { font-size: 0.88rem; }
+  .certs-stack { height: 260px; }
+  .cert-slide { padding: 22px 18px; }
+
+  .blogs-desktop { gap: 14px; padding: 18px 14px; }
+  .blog-folder { width: 66px; }
+  .blog-folder-name { font-size: 0.64rem; }
 
   .wall-screen { height: 240px; }
   .dock-inner { gap: 5px; }
@@ -880,11 +1044,11 @@ body {
   .carousel-arrow { padding: 8px 10px; font-size: 1rem; }
 
   .welcome-text, .projects-text, .education-text, .experience-text,
-  .skills-text, .certificates-text, .misc-text { font-size: 0.76rem; bottom: 65px; }
+  .skills-text, .certificates-text, .blogs-text, .misc-text { font-size: 0.76rem; bottom: 65px; }
 }
 
 /* ── Very small (≤ 360px) ────────────────────────── */
 @media (max-width: 360px) {
   .main-card { width: 96vw; }
-  .certs-grid { grid-template-columns: 1fr; }
+  .certs-stack { height: 240px; }
 }
