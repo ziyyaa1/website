@@ -1,1020 +1,1123 @@
-<!DOCTYPE html> 
-<!-- index.html-->
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
   <title>Zia's Portfolio.</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <canvas id="gridCanvas"></canvas>
+<canvas id="gridCanvas"></canvas>
 
-  <img src="assets/logo.png" alt="Logo" class="logo">
+<div class="welcome-text">Welcome to my portfolio! pls stay for a while. &lt;3</div>
 
-  <div class="welcome-text">
-    Welcome to my portfolio!<br>
-    pls stay for a while. &lt;3
-  </div>
+<div class="social-icons">
+  <a href="mailto:aliz6@myumanitoba.ca"><img src="assets/mail.webp" alt="Email"></a>
+  <a href="https://github.com/ziyyaa1" target="_blank"><img src="assets/github.png" alt="GitHub"></a>
+  <a href="https://www.linkedin.com/in/zia-ali-a4b106248/" target="_blank"><img src="assets/linkedin.png" alt="LinkedIn"></a>
+  <a href="https://www.instagram.com/zivyya/" target="_blank"><img src="assets/insta.webp" alt="Instagram"></a>
+</div>
 
-  <div class="social-icons">
-    <a href="mailto:aliz6@myumanitoba.ca" aria-label="Email">
-      <img src="assets/mail.webp" alt="Email">
-    </a>
-    <a href="https://github.com/ziyyaa1" target="_blank" aria-label="GitHub">
-      <img src="assets/github.png" alt="GitHub">
-    </a>
-    <a href="https://www.linkedin.com/in/zia-ali-a4b106248/" target="_blank" aria-label="LinkedIn">
-      <img src="assets/linkedin.png" alt="LinkedIn">
-    </a>
-    <a href="https://www.instagram.com/zivyya/" target="_blank" aria-label="Instagram">
-      <img src="assets/insta.webp" alt="Instagram">
-    </a>
-  </div>
-
-  <div class="meet-me-page"></div>
-  <div class="main-card" onclick="this.classList.toggle('flipped')">
-    <div class="card-inner">
-      <div class="card-face card-front">
-        <h2>Hi, I am Zia. Nice to e-meet you!!! &lt;3</h2>
-        <p class="hint">*click to meet me!*</p>
-      </div>
-      <div class="card-face card-back">
-        <div class="card-left">
-          <img src="assets/photo.jpg" alt="Zia" class="profile-pic">
-        </div>
-        <div class="card-right">
-          <h1 class="name">Zia  M. Ali</h1>
-          <p class="subtitle">CS Majors (Co-op) & Teaching Assistant @UManitoba | Web Application Developer Intern @AAFC | Ex- FAST NUCES</p>
-          <div class="about">
-            <p>I'm a <span class="highlight bold">Comp Sci major (Co-op)</span> with triple minors in <span class="highlight bold">Math</span>, <span class="highlight bold">Stats</span> & <span class="highlight bold">Econ</span> at the <span class="highlight underline">University of Manitoba, MB, Canada</span>.</p>
-            <p>Super passionate about <span class="highlight bold">tech</span>, <span class="highlight bold">coding</span>, <span class="highlight bold">AI/ML</span>, <span class="highlight bold">crypto</span>, <span class="highlight bold">quantitative computing</span> & all the other cool stuff.</p>
-            <p>This summer, I'm working my <span class="highlight bold">first internship</span> at <span class="highlight underline">Agriculture and Agri-Food Canada</span> as a <span class="highlight bold">Web Application Developer Intern</span>. I also <span class="highlight underline">TA introductory Comp Sci classes</span> at UofM, and I'm an <span class="highlight bold">Executive at UofM Tech & Innovation Club (UMTIC)</span> + <span class="highlight bold">Social Media Assistant at UofM Women in Comp Sci (UMWICS)</span>.</p>
-            <p>Outside campus, I work part-time as a <span class="highlight bold">Customer Service Associate at TJX Canada</span> (to learn people skills lol).</p>
-            <p>Hobbies? I <span class="highlight underline">volunteer with kids, animals, & the older generation</span>, love doing real-life side quests, and sometimes make YouTube videos. (scroll down to see more lol)</p>
-          </div>
-          <div class="signature">
-            <img src="assets/sign.png" alt="Zia Signature">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HAMBURGER FOR MOBILE -->
-  <div class="hamburger" id="hamburger" onclick="document.querySelector('.nav-menu').classList.toggle('show');this.classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </div>
-
-  <nav class="top-nav">
-    <ul class="nav-menu">
+<!-- macOS-style menu bar -->
+<nav class="mac-menubar" id="macMenubar">
+  <div class="mmb-left">
+    <!-- hamburger lives here on mobile, hidden on desktop -->
+    <button class="mmb-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="mmb-apple">&#63743;</span>
+    <ul class="mmb-links" id="mmbLinks">
       <li><a href="index.html" class="active">Meet Me</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#certificates">Certs</a></li>
       <li><a href="#blogs">Blogs</a></li>
       <li><a href="#misc">Misc</a></li>
     </ul>
-  </nav>
+  </div>
+  <div class="mmb-right">
+    <span class="mmb-icon">
+      <svg width="15" height="13" viewBox="0 0 20 16" fill="currentColor" opacity="0.8">
+        <circle cx="10" cy="13.5" r="1.5"/>
+        <path d="M6.4 10.3a5 5 0 017.2 0l1.2-1.2a7 7 0 00-9.6 0z"/>
+        <path d="M3.6 7.5a9 9 0 0112.8 0l1.2-1.2A11 11 0 002.4 6.3z" opacity="0.5"/>
+      </svg>
+    </span>
+    <span class="mmb-icon">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.7"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </span>
+    <span class="mmb-battery">
+      <svg width="25" height="12" viewBox="0 0 25 12">
+        <rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="currentColor" stroke-opacity="0.5" fill="none"/>
+        <rect x="21.5" y="3.5" width="3" height="5" rx="1.5" fill="currentColor" opacity="0.35"/>
+        <rect x="2" y="2" width="14" height="8" rx="1.5" fill="currentColor" opacity="0.65"/>
+      </svg>
+    </span>
+    <span class="mmb-datetime" id="mmbDateTime">Mon 18 May 2:03 AM</span>
+  </div>
+</nav>
 
-  <!-- Projects Section -->
-  <section id="projects" class="projects-section">
-    <div class="projects-text">Here's the projects I've been building!</div>
-    <div class="projects-carousel">
-      <button class="carousel-arrow left-arrow">&#8592;</button>
-      <div class="projects-wrapper">
-        <div class="project-card">
-          <img src="assets/project1.jpg" alt="Project 1" class="project-img">
-          <h3 class="project-title">Checkers-Quest</h3>
-          <p class="project-desc">Turn-based checkers game with smooth gameplay, strategic challenges, and intuitive controls. Built game logic, rules, and visual feedback for a polished player experience, demonstrating algorithm design and C++ development.</p>
-          <div class="tech-stack"><span>C++</span><span>SFML</span></div>
+<!-- Meet Me -->
+<div class="meet-me-page"></div>
+<div class="main-card" onclick="this.classList.toggle('flipped')">
+  <div class="card-inner">
+    <div class="card-face card-front">
+      <h2>Hi, I am Zia. Nice to e-meet you!!! &lt;3</h2>
+      <p class="hint">*click to meet me!*</p>
+    </div>
+    <div class="card-face card-back">
+      <div class="card-left">
+        <img src="assets/photo.jpg" alt="Zia" class="profile-pic">
+      </div>
+      <div class="card-right">
+        <h1 class="name">Zia M. Ali</h1>
+        <p class="subtitle">CS Major (Co-op) &middot; UManitoba &middot; Web Dev Intern @AAFC</p>
+        <div class="about">
+          <p>Comp Sci major (Co-op) with minors in Math, Stats &amp; Econ at the University of Manitoba, Winnipeg, Canada. Dean's List 2024.</p>
+          <p>Passionate about tech, coding, AI/ML, crypto and quantitative computing. This summer I'm interning at Agriculture &amp; Agri-Food Canada as a Web Application Developer.</p>
+          <p>I also TA intro CS classes at UofM, and serve as VP Competitions &amp; Projects at UMTIC and Social Media Assistant at UMWICS.</p>
+          <p>Outside campus I work part-time in retail, and volunteer with kids, older adults and animals.</p>
         </div>
-        <div class="project-card">
-          <img src="assets/project2.jpg" alt="Project 2" class="project-img">
-          <h3 class="project-title">Chat-with-Cat</h3>
-          <p class="project-desc">Interactive game enabling users to chat with a virtual cat using NLP. Features dynamic movements, sounds, and animations responding to input, highlighting AI, event-driven programming, and user interaction design skills.</p>
-          <div class="tech-stack"><span>Java</span><span>NLP</span><span>OpenApache</span><span>Java Swing</span></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/project3.jpg" alt="Project 3" class="project-img">
-          <h3 class="project-title">Toronto-City-Database</h3>
-          <p class="project-desc">Interactive database modeling Toronto's Airbnb ecosystem with 10M+ rows. Connected listings, hosts, guests, reviews, attractions, and crime data to uncover insights. Built with MSSQL and Java CLI.</p>
-          <div class="tech-stack"><span>MSSQL</span><span>Java</span></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/project4.jpg" alt="Project 4" class="project-img">
-          <h3 class="project-title">MoneyTalks</h3>
-          <p class="project-desc">Offline-first expense tracker making personal finance simple and stress-free. Users log daily expenses locally with privacy and clarity. Built with Java and Android SDK.</p>
-          <div class="tech-stack"><span>Java</span><span>Android SDK</span><span>AndroidX</span></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/project5.jpg" alt="Project 5" class="project-img">
-          <h3 class="project-title">CyberCity</h3>
-          <p class="project-desc">Responsive portfolio showcasing projects, blogs, and accomplishments. Integrated a Cyberpunk City-style pixel game for interactive exploration.</p>
-          <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Phaser 2</span></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/project7.jpg" alt="Project 6" class="project-img">
-          <h3 class="project-title">ThreadTalk</h3>
-          <p class="project-desc">Built a multithreaded HTTP/1.1 server handling multiple clients simultaneously. Developed a dynamic web interface for authentication and real-time messaging.</p>
-          <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Multithreading</span></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/project6.jpg" alt="Project 7" class="project-img">
-          <h3 class="project-title">MapDemic</h3>
-          <p class="project-desc">Interactive web platform visualizing COVID-19 data on dynamic maps. Offers real-time updates and sleek filters for global and regional trends.</p>
-          <div class="tech-stack"><span>Python</span><span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+        <div class="signature">
+          <img src="assets/sign.png" alt="Zia Signature">
         </div>
       </div>
-      <button class="carousel-arrow right-arrow">&#8594;</button>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- Experience Section -->
-  <section id="experience" class="experience-section">
-    <div class="experience-text">Work, internships & cool stuff I've done!</div>
-    <div class="exp-scene">
-      <div class="exp-left">
-        <input type="radio" name="exp" id="exp1" checked>
-        <label for="exp1">AAFC Internship<span class="exp-mini">Web Application Developer</span></label>
-        <input type="radio" name="exp" id="exp2">
-        <label for="exp2">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
-        <input type="radio" name="exp" id="exp3">
-        <label for="exp3">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
-        <input type="radio" name="exp" id="exp4">
-        <label for="exp4">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
-        <input type="radio" name="exp" id="exp5">
-        <label for="exp5">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
-        <input type="radio" name="exp" id="exp6">
-        <label for="exp6">Teaching Assistant<span class="exp-mini">University of Manitoba</span></label>
-        <input type="radio" name="exp" id="exp7">
-        <label for="exp7">TJX Canada<span class="exp-mini">Customer Service Associate</span></label>
-        <input type="radio" name="exp" id="exp8">
-        <label for="exp8">UMWICS<span class="exp-mini">Social Media Assistant</span></label>
+<!-- Projects -->
+<section id="projects" class="projects-section">
+  <div class="projects-text">Here's the projects I've been building!</div>
+  <div class="projects-carousel">
+    <button class="carousel-arrow left-arrow">&#8592;</button>
+    <div class="projects-wrapper">
+      <div class="project-card">
+        <img src="assets/project4.jpg" alt="MoneyTalks" class="project-img">
+        <h3 class="project-title">MoneyTalks</h3>
+        <p class="project-desc">Offline-first Android expense tracker — budgeting, filtering, sorting, 3-tier architecture. JUnit/Mockito/Espresso testing, CI/CD pipeline.</p>
+        <div class="tech-stack"><span>Java</span><span>SQLite</span><span>JUnit</span><span>Espresso</span><span>Android SDK</span></div>
       </div>
-      <div class="exp-right">
-        <div class="exp-content c1"><h2>Web Application Developer Intern</h2><p>Agriculture & Agri-Food Canada — building web tools and learning real government dev workflow.</p><span>Summer 2026</span></div>
-        <div class="exp-content c2"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
-        <div class="exp-content c3"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
-        <div class="exp-content c4"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
-        <div class="exp-content c5"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
-        <div class="exp-content c6"><h2>Teaching Assistant</h2><p>Helping students understand programming concepts and assisting professors with coursework.</p><span>University of Manitoba • 2025–2026</span></div>
-        <div class="exp-content c7"><h2>Customer Service Associate</h2><p>Worked in a fast-paced retail environment, improving communication and teamwork skills.</p><span>TJX Canada • Part-Time</span></div>
-        <div class="exp-content c8"><h2>Social Media Assistant</h2><p>Managing posts, engagement and design for Women in Computer Science community.</p><span>UMWICS • 2025–Present</span></div>
+      <div class="project-card">
+        <img src="assets/project3.jpg" alt="Toronto DB" class="project-img">
+        <h3 class="project-title">Toronto-City-Database</h3>
+        <p class="project-desc">Airbnb ecosystem DB with 1M+ rows — listings, hosts, guests, reviews, attractions &amp; crime data. Java CLI + optimised MSSQL queries.</p>
+        <div class="tech-stack"><span>MSSQL</span><span>Java</span><span>Python</span><span>Pandas</span></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Education Section -->
-  <section id="education" class="education-section">
-    <div class="education-text">Degrees, courses & things I've learned.</div>
-    <ul>
-      <li style="--i:1;"><img src="https://i.postimg.cc/ZRCLqjNq/user-img1.jpg" alt="Company Logo"><div class="content"><h3>Web Application Developer Intern</h3><p>Agriculture & Agri-Food Canada | Summer 2026</p></div></li>
-      <li style="--i:2;"><img src="https://i.postimg.cc/C1XsnDCs/user-img2.jpg" alt="Company Logo"><div class="content"><h3>Teaching Assistant</h3><p>University of Manitoba | 2025–2026</p></div></li>
-      <li style="--i:3;"><img src="https://i.postimg.cc/qqKXsRjV/user-img3.jpg" alt="Company Logo"><div class="content"><h3>Customer Service Associate</h3><p>TJX Canada | Part-Time</p></div></li>
-      <li style="--i:4;"><img src="https://i.postimg.cc/QNKbG4s4/user-img4.jpg" alt="Company Logo"><div class="content"><h3>Social Media Assistant</h3><p>UMWICS | 2025–Present</p></div></li>
-    </ul>
-  </section>
-
-  <!-- ===== SKILLS SECTION ===== -->
-  <section id="skills" class="skills-section">
-    <div class="skills-text">Things I build with & love learning.</div>
-    <div class="skills-playground" id="skillsPlayground">
-      <!-- logos are injected by JS and freely draggable -->
-      <div class="skills-playground-hint">drag them around ✦</div>
-    </div>
-  </section>
-
-  <!-- ===== CERTIFICATES SECTION ===== -->
-  <section id="certificates" class="certificates-section">
-    <div class="certificates-text">Stuff I got certified in!</div>
-    <div class="certs-slider-wrap">
-      <div class="certs-stack" id="certsStack">
-
-        <div class="cert-slide" data-index="0">
-          <div class="cert-slide-num">01 / 05</div>
-          <div class="cert-slide-icon">◈</div>
-          <h3 class="cert-slide-title">Google Data Analytics</h3>
-          <p class="cert-slide-issuer">Google · Coursera</p>
-          <span class="cert-slide-year">2024</span>
-          <div class="cert-slide-tag">Verified</div>
-        </div>
-
-        <div class="cert-slide" data-index="1">
-          <div class="cert-slide-num">02 / 05</div>
-          <div class="cert-slide-icon">◈</div>
-          <h3 class="cert-slide-title">Machine Learning Specialization</h3>
-          <p class="cert-slide-issuer">DeepLearning.AI · Coursera</p>
-          <span class="cert-slide-year">2024</span>
-          <div class="cert-slide-tag">Verified</div>
-        </div>
-
-        <div class="cert-slide" data-index="2">
-          <div class="cert-slide-num">03 / 05</div>
-          <div class="cert-slide-icon">◈</div>
-          <h3 class="cert-slide-title">AWS Cloud Practitioner</h3>
-          <p class="cert-slide-issuer">Amazon Web Services</p>
-          <span class="cert-slide-year">2023</span>
-          <div class="cert-slide-tag">Verified</div>
-        </div>
-
-        <div class="cert-slide" data-index="3">
-          <div class="cert-slide-num">04 / 05</div>
-          <div class="cert-slide-icon">◈</div>
-          <h3 class="cert-slide-title">Full Stack Web Development</h3>
-          <p class="cert-slide-issuer">The Odin Project</p>
-          <span class="cert-slide-year">2023</span>
-          <div class="cert-slide-tag">Completed</div>
-        </div>
-
-        <div class="cert-slide" data-index="4">
-          <div class="cert-slide-num">05 / 05</div>
-          <div class="cert-slide-icon">◈</div>
-          <h3 class="cert-slide-title">Python for Data Science</h3>
-          <p class="cert-slide-issuer">IBM · Coursera</p>
-          <span class="cert-slide-year">2023</span>
-          <div class="cert-slide-tag">Verified</div>
-        </div>
-
+      <div class="project-card">
+        <img src="assets/project5.jpg" alt="CyberCity" class="project-img">
+        <h3 class="project-title">CyberCity Portfolio</h3>
+        <p class="project-desc">Responsive portfolio with an integrated Cyberpunk City pixel game built with Phaser 2. Interactive exploration meets front-end craft.</p>
+        <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Phaser 2</span></div>
       </div>
-      <div class="certs-nav">
-        <button class="certs-arrow" id="certPrev">←</button>
-        <button class="certs-arrow" id="certNext">→</button>
+      <div class="project-card">
+        <img src="assets/project2.jpg" alt="ChatWithCat" class="project-img">
+        <h3 class="project-title">ChatWithCat</h3>
+        <p class="project-desc">Virtual cat game with NLP — dynamic movements, sounds and animations that respond to user input. Event-driven programming + AI.</p>
+        <div class="tech-stack"><span>Java</span><span>NLP</span><span>OpenApache</span><span>Java Swing</span></div>
+      </div>
+      <div class="project-card">
+        <img src="assets/project1.jpg" alt="Checkers Quest" class="project-img">
+        <h3 class="project-title">Checkers-Quest</h3>
+        <p class="project-desc">Turn-based checkers game with polished mechanics, strategic challenges and intuitive controls. Algorithm design in C++.</p>
+        <div class="tech-stack"><span>C++</span><span>SFML</span></div>
+      </div>
+      <div class="project-card">
+        <img src="assets/project7.jpg" alt="ThreadTalk" class="project-img">
+        <h3 class="project-title">ThreadTalk</h3>
+        <p class="project-desc">Multithreaded HTTP/1.1 server handling multiple simultaneous clients. Real-time messaging and auth web interface.</p>
+        <div class="tech-stack"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </div>
+      <div class="project-card">
+        <img src="assets/project6.jpg" alt="MapDemic" class="project-img">
+        <h3 class="project-title">MapDemic</h3>
+        <p class="project-desc">COVID-19 data visualisation on dynamic maps — real-time updates, global and regional trend filters.</p>
+        <div class="tech-stack"><span>Python</span><span>React</span><span>JavaScript</span></div>
       </div>
     </div>
-  </section>
+    <button class="carousel-arrow right-arrow">&#8594;</button>
+  </div>
+</section>
 
-  <!-- ===== BLOGS SECTION ===== -->
-  <section id="blogs" class="blogs-section">
-    <div class="blogs-text">do i rlly write?</div>
-    <div class="blogs-desktop" id="blogsDesktop">
-      <!-- Folders rendered by JS -->
+<!-- Experience -->
+<section id="experience" class="experience-section">
+  <div class="experience-text">Work, internships &amp; leadership!</div>
+  <div class="exp-scene">
+    <div class="exp-left">
+      <input type="radio" name="exp" id="exp1" checked>
+      <label for="exp1">AAFC<span class="exp-mini">Web Dev Intern</span></label>
+      <input type="radio" name="exp" id="exp2">
+      <label for="exp2">ICM<span class="exp-mini">Teaching Asst</span></label>
+      <input type="radio" name="exp" id="exp3">
+      <label for="exp3">TJX Canada<span class="exp-mini">Retail Assoc.</span></label>
+      <input type="radio" name="exp" id="exp4">
+      <label for="exp4">Tutoring<span class="exp-mini">STEM Tutor</span></label>
+      <input type="radio" name="exp" id="exp5">
+      <label for="exp5">UMTIC<span class="exp-mini">VP Competitions</span></label>
+      <input type="radio" name="exp" id="exp6">
+      <label for="exp6">UMWICS<span class="exp-mini">Social Media</span></label>
+      <input type="radio" name="exp" id="exp7">
+      <label for="exp7">Ismaili IV<span class="exp-mini">Volunteer</span></label>
+      <input type="radio" name="exp" id="exp8">
+      <label for="exp8">Girl Guides<span class="exp-mini">Member</span></label>
     </div>
-    <!-- Blog post viewer modal -->
-    <div class="blog-viewer" id="blogViewer">
-      <div class="blog-viewer-window">
-        <div class="blog-viewer-titlebar">
-          <div class="mac-dots">
-            <span class="mac-dot red" id="blogClose"></span>
-            <span class="mac-dot yellow"></span>
-            <span class="mac-dot green"></span>
-          </div>
-          <span class="blog-viewer-filename" id="blogFilename">post.txt</span>
-          <span></span>
-        </div>
-        <div class="blog-viewer-body" id="blogViewerBody"></div>
+    <div class="exp-right">
+      <div class="exp-content c1"><h2>Web Application Developer (Co-op)</h2><p>Agriculture &amp; Agri-Food Canada &middot; Winnipeg, MB<br>Built SPAs with React.js / Vue.js, Spring Boot and RESTful APIs. Applied async programming, reactive UI, API integration, version control and code reviews.</p><span>May 2026 &ndash; August 2026</span></div>
+      <div class="exp-content c2"><h2>Teaching Assistant / Lab Demonstrator</h2><p>International College of Manitoba &middot; Winnipeg, MB<br>Courses: COMP 1020 (Intro CS 2) and COMP 1012 (Programming for Scientists). Supported 50+ students weekly with coding exercises, debugging, grading and lab supervision.</p><span>September 2025 &ndash; May 2026</span></div>
+      <div class="exp-content c3"><h2>Retail Sales Associate / Cashier</h2><p>TJX Canada &middot; Winnipeg, MB<br>Organized inventory and store displays. Collaborated with team members to maintain smooth store operations. Sharpening people and communication skills.</p><span>June 2025 &ndash; Present</span></div>
+      <div class="exp-content c4"><h2>STEM Tutor</h2><p>Private Tutoring &middot; Winnipeg, MB<br>Tutored a Grade 5 student in Math, Science and English, improving test scores by 20%. Designed personalized lesson plans to strengthen curriculum planning skills.</p><span>July 2024 &ndash; October 2024</span></div>
+      <div class="exp-content c5"><h2>VP, Competitions &amp; Projects</h2><p>University of Manitoba Tech &amp; Innovation Club (UMTIC) &middot; Winnipeg, MB<br>Leading competitions and project initiatives for one of UofM's largest tech clubs.</p><span>January 2025 &ndash; Present</span></div>
+      <div class="exp-content c6"><h2>Social Media Assistant</h2><p>University of Manitoba Women in Computer Science (UMWICS) &middot; Winnipeg, MB<br>Managing posts, engagement and design content for the UMWICS community.</p><span>July 2025 &ndash; Present</span></div>
+      <div class="exp-content c7"><h2>Ismaili Volunteers (IV) Team Member</h2><p>Ismaili Jamatkhana &middot; Winnipeg, MB<br>Active volunteer in community service initiatives supporting the Ismaili community across Winnipeg.</p><span>January 2024 &ndash; Present</span></div>
+      <div class="exp-content c8"><h2>Member</h2><p>World Association of Girl Guides and Scouts International<br>12 years of membership &mdash; leadership, community service and international values development.</p><span>May 2008 &ndash; August 2020</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education" class="education-section">
+  <div class="education-text">Degrees &amp; where I've studied.</div>
+  <div class="edu-stack-wrap">
+    <div class="edu-sticky-card" style="--edu-i:0">
+      <div class="edu-card-label">01 / 02</div>
+      <div class="edu-degree">BSc Computer Science — Major Co-op</div>
+      <div class="edu-school">University of Manitoba &middot; Winnipeg, MB</div>
+      <div class="edu-detail">Minors in Statistics &amp; Mathematics &middot; Dean's List 2024</div>
+      <div class="edu-date">Jan 2024 — Present</div>
+    </div>
+    <div class="edu-sticky-card" style="--edu-i:1">
+      <div class="edu-card-label">02 / 02</div>
+      <div class="edu-degree">BSc Computer Science</div>
+      <div class="edu-school">FAST National University &middot; Karachi, Pakistan</div>
+      <div class="edu-detail">Transferred credits to UofM &middot; Hackathon Organizer @ DECS Club</div>
+      <div class="edu-date">Aug 2022 — Dec 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="skills-section">
+  <div class="skills-text">Things I build with &amp; love learning.</div>
+  <div class="skills-playground" id="skillsPlayground">
+    <div class="skills-playground-hint" id="playgroundHint">drag them around</div>
+  </div>
+</section>
+
+<!-- Certificates -->
+<section id="certificates" class="certificates-section">
+  <div class="certificates-text">Stuff I got certified in!</div>
+  <div class="certs-scene">
+    <div class="certs-row" id="certsRow">
+      <div class="cert-card-h" data-idx="0">
+        <div class="cert-h-num">01 / 04</div>
+        <h3 class="cert-h-title">The Complete JavaScript Course 2025</h3>
+        <p class="cert-h-issuer">Udemy — From Zero to Expert</p>
+        <span class="cert-h-year">January 2026</span>
+        <div class="cert-h-tag">Completed</div>
+      </div>
+      <div class="cert-card-h" data-idx="1">
+        <div class="cert-h-num">02 / 04</div>
+        <h3 class="cert-h-title">Full-Stack Web Development Bootcamp</h3>
+        <p class="cert-h-issuer">Udemy — Complete Course</p>
+        <span class="cert-h-year">July 2025</span>
+        <div class="cert-h-tag">Completed</div>
+      </div>
+      <div class="cert-card-h" data-idx="2">
+        <div class="cert-h-num">03 / 04</div>
+        <h3 class="cert-h-title">Git &amp; GitHub Bootcamp</h3>
+        <p class="cert-h-issuer">Udemy</p>
+        <span class="cert-h-year">May 2025</span>
+        <div class="cert-h-tag">Completed</div>
+      </div>
+      <div class="cert-card-h" data-idx="3">
+        <div class="cert-h-num">04 / 04</div>
+        <h3 class="cert-h-title">TCPS 2: CORE (2022)</h3>
+        <p class="cert-h-issuer">Ethical Conduct for Research Involving Humans</p>
+        <span class="cert-h-year">January 2025</span>
+        <div class="cert-h-tag">Certified</div>
       </div>
     </div>
-  </section>
+    <div class="certs-nav">
+      <button class="certs-arrow" id="certPrev">&#8592;</button>
+      <button class="certs-arrow" id="certNext">&#8594;</button>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== MISC / THE WALL SECTION ===== -->
-  <section id="misc" class="misc-section">
-    <div class="misc-text">Thanks for staying back. Hope you enjoyed it!</div>
-
-    <!-- macOS-style wall screen -->
-    <div class="wall-mac-window">
-
-      <!-- Title bar -->
-      <div class="wall-mac-titlebar">
+<!-- Blogs -->
+<section id="blogs" class="blogs-section">
+  <div class="blogs-text">do i rlly write?</div>
+  <div class="blogs-desktop" id="blogsDesktop"></div>
+  <div class="blog-viewer" id="blogViewer">
+    <div class="blog-viewer-window">
+      <div class="blog-viewer-titlebar">
         <div class="mac-dots">
-          <span class="mac-dot red"></span>
+          <span class="mac-dot red" id="blogClose"></span>
           <span class="mac-dot yellow"></span>
           <span class="mac-dot green"></span>
         </div>
-        <span class="wall-mac-title">the wall — leave your mark 💌</span>
-        <span class="wall-count" id="wallCount">loading...</span>
+        <span class="blog-viewer-filename" id="blogFilename">post.txt</span>
+        <span></span>
       </div>
+      <div class="blog-viewer-body" id="blogViewerBody"></div>
+    </div>
+  </div>
+</section>
 
-      <!-- Main screen: canvas + posted doodles live here -->
-      <div class="wall-screen" id="wallScreen">
-        <!-- Drawing canvas -->
-        <canvas id="wallCanvas"></canvas>
-        <!-- Temp text inputs -->
-        <div id="wallMessages"></div>
-        <!-- Centered hint -->
-        <div class="wall-screen-hint" id="wallHint">
-          <p>your turn.</p>
-          <p>draw something, or press <kbd>T</kbd> to type.</p>
-          <p>hit <kbd>Post</kbd> when done and it'll live here forever ✨</p>
-        </div>
-        <!-- Posted doodles strip (inside screen) -->
-        <div class="wall-posts-strip" id="wallPostsStrip"></div>
+<!-- Misc / The Wall -->
+<section id="misc" class="misc-section">
+  <div class="misc-text">Thanks for staying back. Hope you enjoyed it!</div>
+  <div class="wall-mac-window">
+    <div class="wall-mac-titlebar">
+      <div class="mac-dots">
+        <span class="mac-dot red"></span>
+        <span class="mac-dot yellow"></span>
+        <span class="mac-dot green"></span>
       </div>
-
-      <!-- macOS dock toolbar -->
-      <div class="wall-dock">
-        <div class="dock-inner">
-          <!-- Tool group -->
-          <div class="dock-group">
-            <button class="dock-btn active" id="toolDraw" title="Draw">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-            </button>
-            <button class="dock-btn" id="toolText" title="Text">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-            </button>
-          </div>
-
-          <div class="dock-sep"></div>
-
-          <!-- Color swatches — monochrome + one accent -->
-          <div class="dock-group">
-            <button class="swatch active" style="--c:#ffffff" data-color="#ffffff" title="White"></button>
-            <button class="swatch" style="--c:#a8a8a8" data-color="#a8a8a8" title="Silver"></button>
-            <button class="swatch" style="--c:#6e6e6e" data-color="#6e6e6e" title="Graphite"></button>
-            <button class="swatch" style="--c:#2a2a2a" data-color="#2a2a2a" title="Charcoal"></button>
-            <button class="swatch" style="--c:#ff453a" data-color="#ff453a" title="Red"></button>
-            <button class="swatch" style="--c:#30d158" data-color="#30d158" title="Green"></button>
-            <button class="swatch" style="--c:#0a84ff" data-color="#0a84ff" title="Blue"></button>
-          </div>
-
-          <div class="dock-sep"></div>
-
-          <!-- Brush size -->
-          <div class="dock-group dock-brush">
-            <svg width="12" height="12" viewBox="0 0 12 12" style="opacity:0.4"><circle cx="6" cy="6" r="2" fill="white"/></svg>
-            <input type="range" id="brushSize" min="1" max="18" value="3" class="brush-slider" title="Brush size">
-            <svg width="16" height="16" viewBox="0 0 16 16" style="opacity:0.4"><circle cx="8" cy="8" r="6" fill="white"/></svg>
-          </div>
-
-          <div class="dock-sep"></div>
-
-          <!-- Actions -->
-          <div class="dock-group">
-            <button class="dock-btn dock-action" id="clearMineBtn" title="Clear canvas">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-            </button>
-            <button class="dock-btn dock-post" id="postBtn" title="Post to Wall">
-              Post ✦
-            </button>
-          </div>
+      <span class="wall-mac-title">the wall &mdash; leave your mark</span>
+      <div class="wall-help-wrap">
+        <button class="wall-help-btn" id="wallHelpBtn">?</button>
+        <div class="wall-help-tooltip">
+          <b>✏️ Draw</b> — freehand anywhere<br>
+          <b>T</b> — switch to text mode, click to type<br>
+          <b>Click your mark</b> — edit or delete<br>
+          <b>Post</b> — saves it for everyone<br>
+          <b>Pinch</b> — zoom in/out (mobile)
         </div>
       </div>
     </div>
-  </section>
+    <div class="wall-screen" id="wallScreen">
+      <canvas id="wallCanvas"></canvas>
+      <!-- Floating context menu — only for own objects, on click -->
+      <div class="wall-ctx-menu" id="wallCtxMenu">
+        <button class="wall-ctx-btn" id="ctxEdit">Edit</button>
+        <div class="wall-ctx-sep"></div>
+        <button class="wall-ctx-btn wall-ctx-danger" id="ctxDelete">Delete</button>
+      </div>
+      <!-- Inline text editor -->
+      <div class="wall-text-editor" id="wallTextEditor" style="display:none">
+        <input id="wallTextInput" type="text" placeholder="type something...">
+      </div>
+      <!-- Hint — always greyed, centred -->
+      <div class="wall-screen-hint" id="wallHint">
+        <p>Your turn! Sign your name, scribble a doodle,<br>say hi or just mark some love on my portfolio before you go!</p>
+      </div>
+    </div>
+    <div class="wall-dock">
+      <div class="dock-inner">
+        <div class="dock-group">
+          <div class="dock-tooltip-wrap">
+            <button class="dock-btn active" id="toolDraw">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            </button>
+            <div class="dock-tooltip">✏️ Draw — freehand on the canvas</div>
+          </div>
+          <div class="dock-tooltip-wrap">
+            <button class="dock-btn" id="toolText">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </button>
+            <div class="dock-tooltip">T — Text mode, click anywhere to type</div>
+          </div>
+          <div class="dock-tooltip-wrap">
+            <button class="dock-btn" id="toolSelect">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-7 1-3 6z"/></svg>
+            </button>
+            <div class="dock-tooltip">☞ Select — tap your doodle or text to edit / delete</div>
+          </div>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group">
+          <button class="swatch active" style="--c:#ffffff" data-color="#ffffff"></button>
+          <button class="swatch" style="--c:#a8a8a8" data-color="#a8a8a8"></button>
+          <button class="swatch" style="--c:#ff453a" data-color="#ff453a"></button>
+          <button class="swatch" style="--c:#30d158" data-color="#30d158"></button>
+          <button class="swatch" style="--c:#0a84ff" data-color="#0a84ff"></button>
+          <button class="swatch" style="--c:#bf5af2" data-color="#bf5af2"></button>
+          <button class="swatch" style="--c:#ffd60a" data-color="#ffd60a"></button>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group dock-brush">
+          <svg width="8" height="8" viewBox="0 0 8 8" style="opacity:0.4"><circle cx="4" cy="4" r="2" fill="white"/></svg>
+          <input type="range" id="brushSize" min="1" max="20" value="3" class="brush-slider">
+          <svg width="13" height="13" viewBox="0 0 13 13" style="opacity:0.4"><circle cx="6.5" cy="6.5" r="5" fill="white"/></svg>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-group">
+          <button class="dock-btn" id="clearBtn" title="Clear my draft">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+          <button class="dock-btn dock-post" id="postBtn">Post &#10022;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 </body>
 </html>
 
 <script>
-// ─── PERSISTENT WALL ───────────────────────────────────────────────────────────
-// Uses localStorage as the primary store.
-// To make it truly cross-visitor persistent, swap the db* functions below
-// with real Supabase calls (just add your SUPABASE_URL and SUPABASE_KEY).
-// ──────────────────────────────────────────────────────────────────────────────
+// =============================================================================
+// ZIA'S WALL — Unified Object Canvas
+// All drawings and text are "WallObject" entities with identical behavior.
+// Objects live at world coordinates. Canvas is pannable + zoomable.
+// Posting locks objects in-place for everyone. Edit/Delete via click menu.
+// =============================================================================
 
-const SUPABASE_URL = ''; // 'https://xxxx.supabase.co'
-const SUPABASE_KEY = ''; // anon public key
+// ── STORAGE ──────────────────────────────────────────────────────────────────
+const SUPABASE_URL='', SUPABASE_KEY='';
+const STORAGE_KEY='zia_wall_objects_v3';
 
-let wallPosts = [];
-let currentColor = '#ffffff';
-let currentTool = 'draw';
-let drawing = false;
-let lastX = 0, lastY = 0;
-let brushSize = 3;
+function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function getVisitorId(){let id=localStorage.getItem('zia_vid');if(!id){id=genId();localStorage.setItem('zia_vid',id);}return id;}
+const VISITOR_ID=getVisitorId();
 
-function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-function getVisitorId() {
-  let id = localStorage.getItem('zia_visitor_id');
-  if (!id) { id = genId(); localStorage.setItem('zia_visitor_id', id); }
-  return id;
+async function storageFetch(){
+  if(SUPABASE_URL){try{const r=await fetch(`${SUPABASE_URL}/rest/v1/wall_objects?select=*&order=created_at.asc&limit=300`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});if(r.ok)return r.json();}catch{}}
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch{return[];}
 }
-const visitorId = getVisitorId();
+async function storageInsert(obj){
+  if(SUPABASE_URL){try{await fetch(`${SUPABASE_URL}/rest/v1/wall_objects`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(obj)});return;}catch{}}
+  const all=await storageFetch();all.push(obj);localStorage.setItem(STORAGE_KEY,JSON.stringify(all.slice(-200)));
+}
+async function storageDelete(id){
+  if(SUPABASE_URL){try{await fetch(`${SUPABASE_URL}/rest/v1/wall_objects?id=eq.${id}`,{method:'DELETE',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});return;}catch{}}
+  const all=await storageFetch();localStorage.setItem(STORAGE_KEY,JSON.stringify(all.filter(o=>o.id!==id)));
+}
+async function storageUpdate(id,patch){
+  if(SUPABASE_URL){try{await fetch(`${SUPABASE_URL}/rest/v1/wall_objects?id=eq.${id}`,{method:'PATCH',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(patch)});return;}catch{}}
+  const all=await storageFetch();localStorage.setItem(STORAGE_KEY,JSON.stringify(all.map(o=>o.id===id?{...o,...patch}:o)));
+}
 
-// ── DB helpers (Supabase or localStorage fallback) ────────────────────────────
-async function dbFetch() {
-  if (SUPABASE_URL) {
-    try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/wall_posts?select=*&order=created_at.desc&limit=100`, {
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      });
-      if (r.ok) return r.json();
-    } catch {}
+// =============================================================================
+// WALL ENGINE
+// =============================================================================
+document.addEventListener('DOMContentLoaded',()=>{
+
+// ── NON-WALL: clock, nav, grid, carousel, certs, skills, blogs ───────────────
+
+// Clock
+function updateClock(){const n=new Date(),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let h=n.getHours(),m=n.getMinutes();const ap=h>=12?'PM':'AM';h=h%12||12;const el=document.getElementById('mmbDateTime');if(el)el.textContent=`${days[n.getDay()]} ${n.getDate()} ${months[n.getMonth()]} ${h}:${m<10?'0'+m:m} ${ap}`;}
+updateClock();setInterval(updateClock,30000);
+
+// Nav
+const ham=document.getElementById('hamburger');
+if(ham){ham.addEventListener('click',()=>{document.getElementById('mmbLinks').classList.toggle('show');ham.classList.toggle('open');});}
+document.querySelectorAll('.mmb-links a').forEach(a=>{a.addEventListener('click',e=>{const hr=a.getAttribute('href');if(hr&&hr.startsWith('#')){e.preventDefault();document.querySelector(hr)?.scrollIntoView({behavior:'smooth'});const ml=document.getElementById('mmbLinks');if(ml)ml.classList.remove('show');if(ham)ham.classList.remove('open');}});});
+document.addEventListener('click',e=>{const l=document.getElementById('mmbLinks');if(l&&l.classList.contains('show')&&!l.contains(e.target)&&ham&&!ham.contains(e.target)){l.classList.remove('show');if(ham)ham.classList.remove('open');}});
+
+// Scroll active nav
+const SM=[{id:'misc',tc:'.misc-text',lk:'a[href="#misc"]'},{id:'blogs',tc:'.blogs-text',lk:'a[href="#blogs"]'},{id:'certificates',tc:'.certificates-text',lk:'a[href="#certificates"]'},{id:'skills',tc:'.skills-text',lk:'a[href="#skills"]'},{id:'education',tc:'.education-text',lk:'a[href="#education"]'},{id:'experience',tc:'.experience-text',lk:'a[href="#experience"]'},{id:'projects',tc:'.projects-text',lk:'a[href="#projects"]'}];
+window.addEventListener('scroll',()=>{const tp=window.innerHeight/2;document.querySelectorAll('.welcome-text,.projects-text,.experience-text,.education-text,.skills-text,.certificates-text,.blogs-text,.misc-text').forEach(t=>{t.style.opacity='0';t.style.visibility='hidden';t.classList.remove('show');});document.querySelectorAll('.mmb-links a').forEach(l=>l.classList.remove('active'));let found=false;for(const s of SM){const el=document.getElementById(s.id);if(!found&&el&&el.getBoundingClientRect().top<=tp){const t=document.querySelector(s.tc);if(t){t.style.opacity='1';t.style.visibility='visible';t.classList.add('show');}document.querySelector(`.mmb-links ${s.lk}`)?.classList.add('active');found=true;}}if(!found){const wt=document.querySelector('.welcome-text');if(wt){wt.style.opacity='1';wt.style.visibility='visible';wt.classList.add('show');}document.querySelector('.mmb-links a[href="index.html"]')?.classList.add('active');}});
+
+// Grid canvas
+const gc=document.getElementById('gridCanvas'),gx=gc.getContext('2d');let gs=40,gh=null;
+function rg(){gc.width=window.innerWidth;gc.height=window.innerHeight;gs=window.innerWidth<=480?15:window.innerWidth<=768?20:window.innerWidth<=1024?30:40;dg();}
+function dg(){gx.clearRect(0,0,gc.width,gc.height);for(let x=0;x<gc.width;x+=gs)for(let y=0;y<gc.height;y+=gs){if(gh&&gh.x>=x&&gh.x<x+gs&&gh.y>=y&&gh.y<y+gs){gx.fillStyle='rgba(100,100,100,0.4)';gx.fillRect(x,y,gs,gs);}gx.strokeStyle='rgba(255,255,255,0.16)';gx.strokeRect(x,y,gs,gs);}}
+window.addEventListener('resize',rg);rg();
+gc.addEventListener('mousemove',e=>{gh={x:e.clientX,y:e.clientY};dg();});
+gc.addEventListener('mouseleave',()=>{gh=null;dg();});
+
+// Carousel
+const crds=document.querySelectorAll('.project-card');let cur=2;
+function uc(){crds.forEach((c,i)=>{c.classList.remove('center','left','right','hidden-left','hidden-right');const d=i-cur;if(d===0)c.classList.add('center');else if(d===-1)c.classList.add('left');else if(d===1)c.classList.add('right');else if(d<0)c.classList.add('hidden-left');else c.classList.add('hidden-right');});}
+uc();
+const la=document.querySelector('.left-arrow'),ra=document.querySelector('.right-arrow');
+if(la)la.addEventListener('click',()=>{if(cur>0){cur--;uc();}});
+if(ra)ra.addEventListener('click',()=>{if(cur<crds.length-1){cur++;uc();}});
+
+// ── CERTIFICATES: horizontal row → stack right-onto-left on forward press ────
+// All N cards start in a flex row side by side.
+// → : the RIGHTMOST visible card animates to pile on top of card[N-1] (rightmost position).
+// ← : top of stack pops back out to its original flex position.
+// card[N-1] is always the "anchor" — it never leaves, stack builds on top of it.
+// stackedCount = 0..N-1. When stackedCount=k, cards 0..(N-1-k) are in flex, cards (N-k)..(N-1) are stacked.
+
+const hCards = Array.from(document.querySelectorAll('.cert-card-h'));
+const CERT_N = hCards.length;
+let certStack = 0; // how many have been pushed onto the right-side stack
+
+function layoutCerts(){
+  const row = document.getElementById('certsRow');
+  if(!row) return;
+  row.style.position = 'relative';
+
+  // Cards in the stack sit at the position of hCards[CERT_N-1]
+  // We need its left offset relative to the row
+  // Use the last card's natural position for the anchor
+  const lastCard = hCards[CERT_N - 1];
+
+  hCards.forEach((card, i) => {
+    card.style.transition = 'transform 0.52s cubic-bezier(.4,0,.2,1), opacity 0.52s';
+    // Is this card in the stack?
+    // Stack contains the top (certStack) cards from the RIGHT: indices N-certStack .. N-1
+    const stackIndex = CERT_N - 1 - i; // 0 = rightmost card, increases leftward
+    const isStacked = stackIndex < certStack;
+
+    if(isStacked){
+      // depth from top: 0 = most recently pushed (top), certStack-1 = oldest (bottom = anchor card)
+      const depthFromTop = certStack - 1 - stackIndex;
+      card.style.position = 'absolute';
+      card.style.top = '0';
+      card.style.right = '0';
+      card.style.left = 'auto';
+      card.style.width = (lastCard.offsetWidth || 220) + 'px';
+      card.style.flex = 'none';
+      card.style.transform = `translateY(${-depthFromTop * 6}px) scale(${1 - depthFromTop * 0.03})`;
+      card.style.opacity = depthFromTop === 0 ? '1' : depthFromTop === 1 ? '0.6' : depthFromTop === 2 ? '0.38' : '0.18';
+      card.style.zIndex = 80 + (certStack - depthFromTop);
+      card.style.pointerEvents = depthFromTop === 0 ? 'all' : 'none';
+    } else {
+      // Normal flex spread card
+      card.style.position = 'relative';
+      card.style.width = '';
+      card.style.right = '';
+      card.style.left = '';
+      card.style.flex = '1';
+      card.style.transform = 'translateY(0) scale(1)';
+      card.style.opacity = '1';
+      card.style.zIndex = '10';
+      card.style.pointerEvents = 'all';
+    }
+  });
+
+  // Shrink the row's right padding so stacked area doesn't leave gap
+  // (lastCard stays in layout as the anchor — it's always "stacked" when certStack >= 1 so it becomes absolute)
+  // Re-calc: always keep the lastCard space reserved via min-width on row
+  row.style.minHeight = (lastCard.offsetHeight || 200) + 'px';
+}
+
+setTimeout(layoutCerts, 120);
+window.addEventListener('resize', layoutCerts);
+
+document.getElementById('certNext')?.addEventListener('click', () => {
+  if(certStack < CERT_N - 1){ certStack++; layoutCerts(); }
+});
+document.getElementById('certPrev')?.addEventListener('click', () => {
+  if(certStack > 0){ certStack--; layoutCerts(); }
+});
+let certTx = 0;
+const certsRow = document.getElementById('certsRow');
+certsRow?.addEventListener('touchstart', e => { certTx = e.touches[0].clientX; }, { passive: true });
+certsRow?.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - certTx;
+  if(Math.abs(dx) > 40){
+    if(dx < 0) document.getElementById('certNext')?.click();
+    else document.getElementById('certPrev')?.click();
   }
-  try { return JSON.parse(localStorage.getItem('zia_wall_posts') || '[]'); } catch { return []; }
+});
+
+// Skills playground
+const skillLogos=[
+  {name:'Python',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'},
+  {name:'Java',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg'},
+  {name:'C++',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg'},
+  {name:'JavaScript',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'},
+  {name:'TypeScript',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'},
+  {name:'R',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg'},
+  {name:'React',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'},
+  {name:'Vue.js',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg'},
+  {name:'HTML5',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'},
+  {name:'CSS3',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg'},
+  {name:'Node.js',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg'},
+  {name:'Spring Boot',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg'},
+  {name:'MySQL',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg'},
+  {name:'PostgreSQL',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'},
+  {name:'MongoDB',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg'},
+  {name:'Git',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'},
+  {name:'Docker',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg'},
+  {name:'Linux',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg'},
+  {name:'Azure',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg'},
+  {name:'Android',icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg'},
+];
+const pg=document.getElementById('skillsPlayground');
+if(pg){skillLogos.forEach(skill=>{const el=document.createElement('div');el.className='skill-float';const ang=(Math.random()-0.5)*18;el.style.left=(4+Math.random()*83)+'%';el.style.top=(4+Math.random()*80)+'%';el.dataset.ang=ang;el.innerHTML=`<img src="${skill.icon}" alt="${skill.name}" draggable="false"><span>${skill.name}</span>`;let drag=false,sx,sy,ox,oy;const sd=(cx,cy)=>{drag=true;sx=cx;sy=cy;const r=pg.getBoundingClientRect();ox=parseFloat(el.style.left)/100*r.width;oy=parseFloat(el.style.top)/100*r.height;el.style.transition='none';el.style.zIndex='100';el.style.transform=`rotate(${ang}deg) scale(1.15)`;};const md=(cx,cy)=>{if(!drag)return;const r=pg.getBoundingClientRect();el.style.left=(Math.max(0,Math.min(r.width-68,ox+(cx-sx)))/r.width*100)+'%';el.style.top=(Math.max(0,Math.min(r.height-68,oy+(cy-sy)))/r.height*100)+'%';};const ed=()=>{if(!drag)return;drag=false;el.style.zIndex='';el.style.transform=`rotate(${ang}deg) scale(1)`;};el.addEventListener('mousedown',e=>{e.preventDefault();sd(e.clientX,e.clientY);});window.addEventListener('mousemove',e=>md(e.clientX,e.clientY));window.addEventListener('mouseup',ed);el.addEventListener('touchstart',e=>{e.preventDefault();sd(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});window.addEventListener('touchmove',e=>{if(drag)md(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});window.addEventListener('touchend',ed);pg.appendChild(el);});}
+
+// Blogs
+const blogPostsData=[
+  {folder:'thoughts',files:[
+    {name:'why_cs.txt',content:"why computer science?\n\npeople always ask — why cs? the honest answer: i didn't fully know when i started.\n\nbut somewhere between my first segfault and debugging a race condition at 2am, i realized i wasn't just doing homework. i was actually building things. things that could move, respond, remember.\n\nthat feeling didn't leave.\n\n— Zia"},
+    {name:'on_learning.txt',content:"on learning things the hard way\n\nthere's a specific kind of satisfaction that comes from being completely lost, spending three hours in docs, and then finally having something work.\n\nif it came easy, i probably didn't earn it.\n\n— Zia"},
+  ]},
+  {folder:'tech',files:[
+    {name:'ai_feelings.txt',content:"my complicated feelings about ai\n\ni'm studying cs during the most interesting moment in tech history. AI writes code, passes exams, does my homework better than me sometimes.\n\nand i'm going into this field anyway.\n\nmaybe that's exactly the right time to be here.\n\n— Zia"},
+    {name:'first_internship.txt',content:"what nobody tells you about your first internship\n\nyou'll spend week one just reading code someone else wrote, feeling like you understand none of it. that's normal.\n\nbut then one day something you built runs in production and it feels genuinely unreal.\n\nworth it.\n\n— Zia"},
+  ]},
+  {folder:'life',files:[
+    {name:'volunteering.txt',content:"on volunteering\n\ni volunteer with kids, older adults, and sometimes animals. an 80-year-old's advice about patience has fixed more of my problems than any productivity podcast.\n\n— Zia"},
+    {name:'winnipeg.txt',content:"winnipeg\n\neverybody warned me about the winters. -40 is a different kind of cold.\n\nbut the people are genuinely kind and the sunsets over the flat horizon are something.\n\nstill wearing four layers. still here.\n\n— Zia"},
+  ]},
+  {folder:'misc_notes',files:[
+    {name:'retail_diary.txt',content:"working retail\n\nmy cs degree does not teach you how to de-escalate someone upset about a return policy.\n\nbut i have learned: most people just want to feel heard. that's the whole job.\n\napplicable everywhere.\n\n— Zia"},
+    {name:'side_quests.txt',content:"real life side quests\n\nmy unofficial life policy: say yes to weird things that don't obviously help your career.\n\nthese aren't distractions. they're data points about who you are.\n\n— Zia"},
+  ]},
+];
+const bd=document.getElementById('blogsDesktop');
+let openFolderEl = null; // track currently open folder element
+
+if(bd){blogPostsData.forEach((folder,fi)=>{const fe=document.createElement('div');fe.className='blog-folder';fe.innerHTML=`<div class="blog-folder-icon"><svg width="60" height="50" viewBox="0 0 60 50" fill="none"><defs><linearGradient id="fg${fi}" x1="30" y1="7" x2="30" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5DB9FF"/><stop offset="100%" stop-color="#1A7FDB"/></linearGradient><linearGradient id="fsh${fi}" x1="15" y1="7" x2="15" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="white" stop-opacity="0.4"/><stop offset="100%" stop-color="white" stop-opacity="0"/></linearGradient></defs><path d="M2 12C2 9.24 4.24 7 7 7H24L30 14H53C55.76 14 58 16.24 58 19V43C58 45.76 55.76 48 53 48H7C4.24 48 2 45.76 2 43V12Z" fill="url(#fg${fi})"/><path d="M2 12C2 9.24 4.24 7 7 7H24L30 14H53C55.76 14 58 16.24 58 19V26H2V12Z" fill="url(#fsh${fi})"/></svg></div><span class="blog-folder-name">${folder.folder}</span><div class="blog-folder-files" id="ff${fi}"></div>`;const fc=fe.querySelector(`#ff${fi}`);folder.files.forEach(file=>{const fe2=document.createElement('div');fe2.className='blog-file';fe2.innerHTML=`<div class="blog-file-icon"><svg width="24" height="30" viewBox="0 0 24 30" fill="none"><path d="M2 1H15L23 9V27C23 28.1 22.1 29 21 29H2C0.9 29 0 28.1 0 27V3C0 1.9 0.9 1 2 1Z" fill="#1a1a1a" stroke="rgba(255,255,255,0.15)" stroke-width="1"/><path d="M15 1L23 9H17C15.9 9 15 8.1 15 7V1Z" fill="rgba(255,255,255,0.08)"/><line x1="4" y1="13" x2="20" y2="13" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><line x1="4" y1="17" x2="20" y2="17" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><line x1="4" y1="21" x2="14" y2="21" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></svg></div><span class="blog-file-name">${file.name}</span>`;fe2.addEventListener('click',e=>{e.stopPropagation();document.getElementById('blogFilename').textContent=file.name;document.getElementById('blogViewerBody').textContent=file.content;document.getElementById('blogViewer').classList.add('open');});fc.appendChild(fe2);});
+  let open=false;
+  fe.querySelector('.blog-folder-icon').addEventListener('click',e=>{
+    e.stopPropagation();
+    const wasOpen = open;
+    // Close whatever folder was open before
+    if(openFolderEl && openFolderEl !== fe){
+      openFolderEl.classList.remove('open');
+      openFolderEl._blogOpen = false;
+    }
+    open = !wasOpen;
+    fe.classList.toggle('open', open);
+    if(open) openFolderEl = fe;
+    else openFolderEl = null;
+  });
+  bd.appendChild(fe);});
+const bclose=document.getElementById('blogClose');if(bclose)bclose.addEventListener('click',()=>document.getElementById('blogViewer').classList.remove('open'));
+const bv=document.getElementById('blogViewer');if(bv)bv.addEventListener('click',e=>{if(e.target===bv)bv.classList.remove('open');});}
+
+// =============================================================================
+// WALL — UNIFIED OBJECT CANVAS SYSTEM
+// =============================================================================
+
+// State
+let wallObjects = [];       // All WallObject instances
+let draftObjects = [];      // Objects being created (not yet posted)
+let currentDraftObj = null; // Active drawing object
+let cam = {x:0, y:0, scale:1};
+let tool = 'draw';          // 'draw' | 'text' | 'select'
+let color = '#ffffff';
+let brushW = 3;
+let isDrawing = false;
+let pinchDist0 = 0;
+let pinchCam0 = null;
+let selectedObj = null;     // Currently selected wall object (for context menu)
+let editingTextObj = null;  // Object being edited
+
+// Canvas elements
+const wallScreen = document.getElementById('wallScreen');
+const wCanvas = document.getElementById('wallCanvas');
+const wCtx = wCanvas.getContext('2d');
+const ctxMenu = document.getElementById('wallCtxMenu');
+const textEditor = document.getElementById('wallTextEditor');
+const textInput = document.getElementById('wallTextInput');
+const hintEl = document.getElementById('wallHint');
+
+// ── WallObject class ──────────────────────────────────────────────────────────
+// Unified data model for both doodles and text.
+// { id, type:'doodle'|'text', x, y, color, size,
+//   points:[{x,y}...] | textContent:str, textSize:n,
+//   authorId, createdAt, posted:bool }
+
+function makeTextObj(wx, wy, txt, col, sz){
+  return {id:genId(), type:'text', x:wx, y:wy,
+    textContent:txt, textSize:sz, color:col,
+    authorId:VISITOR_ID, createdAt:Date.now(), posted:false};
 }
-async function dbInsert(post) {
-  if (SUPABASE_URL) {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/wall_posts`, {
-        method: 'POST',
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify(post)
-      }); return;
-    } catch {}
-  }
-  const posts = await dbFetch();
-  posts.unshift(post);
-  localStorage.setItem('zia_wall_posts', JSON.stringify(posts.slice(0, 80)));
-}
-async function dbDelete(id) {
-  if (SUPABASE_URL) {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/wall_posts?id=eq.${id}`, {
-        method: 'DELETE',
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      }); return;
-    } catch {}
-  }
-  const posts = await dbFetch();
-  localStorage.setItem('zia_wall_posts', JSON.stringify(posts.filter(p => p.id !== id)));
+function makeDoodleObj(col, sz){
+  return {id:genId(), type:'doodle', x:0, y:0,
+    points:[], color:col, size:sz,
+    authorId:VISITOR_ID, createdAt:Date.now(), posted:false};
 }
 
-function timeAgo(iso) {
-  const d = Date.now() - new Date(iso).getTime();
-  const m = Math.floor(d / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
-}
-
-// ── DOM Ready ─────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-
-  // NAV selectors
-  const navLinks = {
-    meet: document.querySelector('.nav-menu a[href="index.html"]'),
-    projects: document.querySelector('.nav-menu a[href="#projects"]'),
-    experience: document.querySelector('.nav-menu a[href="#experience"]'),
-    education: document.querySelector('.nav-menu a[href="#education"]'),
-    skills: document.querySelector('.nav-menu a[href="#skills"]'),
-    certs: document.querySelector('.nav-menu a[href="#certificates"]'),
-    blogs: document.querySelector('.nav-menu a[href="#blogs"]'),
-    misc: document.querySelector('.nav-menu a[href="#misc"]'),
+// ── Coordinate helpers ────────────────────────────────────────────────────────
+function screenToWorld(sx, sy){
+  const r = wCanvas.getBoundingClientRect();
+  return {
+    x: (sx - r.left - cam.x) / cam.scale,
+    y: (sy - r.top  - cam.y) / cam.scale,
   };
-  const sections = {
-    projects: document.querySelector('#projects'),
-    experience: document.querySelector('#experience'),
-    education: document.querySelector('#education'),
-    skills: document.querySelector('#skills'),
-    certs: document.querySelector('#certificates'),
-    blogs: document.querySelector('#blogs'),
-    misc: document.querySelector('#misc'),
+}
+function worldToScreen(wx, wy){
+  return {
+    x: wx * cam.scale + cam.x,
+    y: wy * cam.scale + cam.y,
   };
-  const sectionTexts = {
-    welcome: document.querySelector('.welcome-text'),
-    projects: document.querySelector('.projects-text'),
-    experience: document.querySelector('.experience-text'),
-    education: document.querySelector('.education-text'),
-    skills: document.querySelector('.skills-text'),
-    certs: document.querySelector('.certificates-text'),
-    blogs: document.querySelector('.blogs-text'),
-    misc: document.querySelector('.misc-text'),
-  };
+}
 
-  // Smooth scroll + close menu
-  Object.values(navLinks).forEach(link => {
-    if (!link) return;
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (href.startsWith('#')) {
-        e.preventDefault();
-        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-        document.querySelector('.nav-menu').classList.remove('show');
-        document.getElementById('hamburger').classList.remove('open');
-      }
-    });
-  });
+// ── Canvas init + resize ──────────────────────────────────────────────────────
+function initCanvas(){
+  wCanvas.width  = wallScreen.offsetWidth  || 800;
+  wCanvas.height = wallScreen.offsetHeight || 460;
+  redraw();
+}
+setTimeout(initCanvas, 80);
+window.addEventListener('resize', initCanvas);
 
-  document.addEventListener('click', (e) => {
-    const menu = document.querySelector('.nav-menu');
-    const ham = document.getElementById('hamburger');
-    if (menu.classList.contains('show') && !menu.contains(e.target) && !ham.contains(e.target)) {
-      menu.classList.remove('show');
-      ham.classList.remove('open');
-    }
-  });
+// ── Rendering ─────────────────────────────────────────────────────────────────
+function redraw(){
+  wCtx.save();
+  wCtx.setTransform(1,0,0,1,0,0);
+  wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+  wCtx.restore();
 
-  // Scroll highlight
-  window.addEventListener('scroll', () => {
-    const tp = window.innerHeight / 2;
-    const order = [
-      { sec: sections.misc,       text: sectionTexts.misc,       link: navLinks.misc },
-      { sec: sections.blogs,      text: sectionTexts.blogs,      link: navLinks.blogs },
-      { sec: sections.certs,      text: sectionTexts.certs,      link: navLinks.certs },
-      { sec: sections.skills,     text: sectionTexts.skills,     link: navLinks.skills },
-      { sec: sections.education,  text: sectionTexts.education,  link: navLinks.education },
-      { sec: sections.experience, text: sectionTexts.experience, link: navLinks.experience },
-      { sec: sections.projects,   text: sectionTexts.projects,   link: navLinks.projects },
-    ];
-    Object.values(sectionTexts).forEach(t => { if (t) { t.style.opacity='0'; t.style.visibility='hidden'; t.classList.remove('show'); } });
-    Object.values(navLinks).forEach(l => { if (l) l.classList.remove('active'); });
-    let found = false;
-    for (const { sec, text, link } of order) {
-      if (!found && sec && sec.getBoundingClientRect().top <= tp) {
-        if (text) { text.style.opacity='1'; text.style.visibility='visible'; text.classList.add('show'); }
-        if (link) link.classList.add('active');
-        found = true;
-      }
-    }
-    if (!found) {
-      if (sectionTexts.welcome) { sectionTexts.welcome.style.opacity='1'; sectionTexts.welcome.style.visibility='visible'; sectionTexts.welcome.classList.add('show'); }
-      if (navLinks.meet) navLinks.meet.classList.add('active');
-    }
-  });
+  // Apply camera
+  wCtx.save();
+  wCtx.setTransform(cam.scale, 0, 0, cam.scale, cam.x, cam.y);
 
-  // Grid canvas
-  const gridCanvas = document.getElementById('gridCanvas');
-  const gCtx = gridCanvas.getContext('2d');
-  let gridSize = 40, hover = null;
-  function resizeGrid() {
-    gridCanvas.width = window.innerWidth;
-    gridCanvas.height = window.innerHeight;
-    gridSize = window.innerWidth <= 480 ? 15 : window.innerWidth <= 768 ? 20 : window.innerWidth <= 1024 ? 30 : 40;
+  // Draw all posted + draft objects
+  const all = [...wallObjects, ...draftObjects];
+  for(const obj of all){
+    drawObj(obj, obj === selectedObj);
   }
-  window.addEventListener('resize', () => { resizeGrid(); drawGrid(); });
-  resizeGrid();
-  function drawGrid() {
-    gCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
-    for (let x = 0; x < gridCanvas.width; x += gridSize) {
-      for (let y = 0; y < gridCanvas.height; y += gridSize) {
-        if (hover && hover.x >= x && hover.x < x+gridSize && hover.y >= y && hover.y < y+gridSize) {
-          gCtx.fillStyle = 'rgba(100,100,100,0.45)';
-          gCtx.fillRect(x, y, gridSize, gridSize);
-        }
-        gCtx.strokeStyle = 'rgba(255,255,255,0.2)';
-        gCtx.strokeRect(x, y, gridSize, gridSize);
-      }
+
+  wCtx.restore();
+}
+
+function drawObj(obj, highlight){
+  wCtx.save();
+  if(obj.type === 'doodle'){
+    const pts = obj.points;
+    if(!pts || pts.length < 2){ wCtx.restore(); return; }
+    wCtx.beginPath();
+    wCtx.moveTo(pts[0].x, pts[0].y);
+    for(let i=1;i<pts.length;i++) wCtx.lineTo(pts[i].x, pts[i].y);
+    wCtx.strokeStyle = obj.color;
+    wCtx.lineWidth   = obj.size;
+    wCtx.lineCap     = 'round';
+    wCtx.lineJoin    = 'round';
+    wCtx.stroke();
+    if(highlight){
+      // Draw bounding box selection indicator
+      const bbox = getDoodleBBox(obj);
+      wCtx.strokeStyle = 'rgba(255,255,255,0.5)';
+      wCtx.lineWidth = 1/cam.scale;
+      wCtx.setLineDash([4/cam.scale, 3/cam.scale]);
+      wCtx.strokeRect(bbox.x-4, bbox.y-4, bbox.w+8, bbox.h+8);
+      wCtx.setLineDash([]);
+    }
+  } else if(obj.type === 'text'){
+    const fs = obj.textSize || 18;
+    wCtx.font = `${fs}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif`;
+    wCtx.fillStyle = obj.color;
+    wCtx.fillText(obj.textContent, obj.x, obj.y);
+    if(highlight){
+      const m = wCtx.measureText(obj.textContent);
+      wCtx.strokeStyle = 'rgba(255,255,255,0.5)';
+      wCtx.lineWidth = 1/cam.scale;
+      wCtx.setLineDash([4/cam.scale, 3/cam.scale]);
+      wCtx.strokeRect(obj.x-4, obj.y-fs-4, m.width+8, fs+12);
+      wCtx.setLineDash([]);
     }
   }
-  drawGrid();
-  gridCanvas.addEventListener('mousemove', e => { hover = {x:e.clientX,y:e.clientY}; drawGrid(); });
-  gridCanvas.addEventListener('mouseleave', () => { hover = null; drawGrid(); });
+  wCtx.restore();
+}
 
-  // Carousel
-  const cards = document.querySelectorAll('.project-card');
-  let current = 2;
-  function updateCarousel() {
-    cards.forEach((card, i) => {
-      card.classList.remove('center','left','right','hidden-left','hidden-right');
-      if (i === current) card.classList.add('center');
-      else if (i === current-1) card.classList.add('left');
-      else if (i === current+1) card.classList.add('right');
-      else if (i < current) card.classList.add('hidden-left');
-      else card.classList.add('hidden-right');
-    });
+function getDoodleBBox(obj){
+  const pts = obj.points;
+  if(!pts||!pts.length) return {x:0,y:0,w:0,h:0};
+  let minX=pts[0].x,maxX=pts[0].x,minY=pts[0].y,maxY=pts[0].y;
+  for(const p of pts){if(p.x<minX)minX=p.x;if(p.x>maxX)maxX=p.x;if(p.y<minY)minY=p.y;if(p.y>maxY)maxY=p.y;}
+  return {x:minX,y:minY,w:maxX-minX,h:maxY-minY};
+}
+
+// ── Hit testing (world coords) ────────────────────────────────────────────────
+function hitTest(wx, wy){
+  // Test in reverse order (top-drawn first)
+  const all = [...wallObjects, ...draftObjects].reverse();
+  for(const obj of all){
+    if(obj.type==='doodle'){
+      const bbox = getDoodleBBox(obj);
+      const pad = Math.max(12, obj.size*2);
+      if(wx>=bbox.x-pad && wx<=bbox.x+bbox.w+pad && wy>=bbox.y-pad && wy<=bbox.y+bbox.h+pad) return obj;
+    } else if(obj.type==='text'){
+      // Rough hit: use canvas measure
+      wCtx.save();
+      wCtx.font=`${obj.textSize||18}px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif`;
+      const m=wCtx.measureText(obj.textContent||'');
+      wCtx.restore();
+      const fs=obj.textSize||18;
+      if(wx>=obj.x-4 && wx<=obj.x+m.width+4 && wy>=obj.y-fs-4 && wy<=obj.y+8) return obj;
+    }
   }
-  updateCarousel();
-  document.querySelector('.left-arrow').addEventListener('click', () => { if (current > 0) { current--; updateCarousel(); } });
-  document.querySelector('.right-arrow').addEventListener('click', () => { if (current < cards.length-1) { current++; updateCarousel(); } });
+  return null;
+}
 
-  // ── WALL CANVAS ────────────────────────────────────────────────────────────
-  const wallScreen = document.getElementById('wallScreen');
-  const wallCanvas = document.getElementById('wallCanvas');
-  const wCtx = wallCanvas.getContext('2d');
+// ── Tool buttons ──────────────────────────────────────────────────────────────
+function setTool(t){
+  tool=t;
+  ['toolDraw','toolText','toolSelect'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('active');});
+  const tId = t==='select'?'toolSelect': t==='text'?'toolText':'toolDraw';
+  document.getElementById(tId)?.classList.add('active');
+  if(t==='draw') wCanvas.style.cursor='crosshair';
+  else if(t==='text') wCanvas.style.cursor='text';
+  else wCanvas.style.cursor='pointer'; // select mode
+  hideCtxMenu();
+}
+document.getElementById('toolDraw')?.addEventListener('click',()=>setTool('draw'));
+document.getElementById('toolText')?.addEventListener('click',()=>setTool('text'));
+document.getElementById('toolSelect')?.addEventListener('click',()=>setTool('select'));
 
-  function initWallCanvas() {
-    const w = wallScreen.offsetWidth || 800;
-    const h = wallScreen.offsetHeight || 460;
-    // preserve drawing
-    const tmp = document.createElement('canvas');
-    tmp.width = wallCanvas.width; tmp.height = wallCanvas.height;
-    tmp.getContext('2d').drawImage(wallCanvas, 0, 0);
-    wallCanvas.width = w; wallCanvas.height = h;
-    wCtx.drawImage(tmp, 0, 0);
+// Keyboard shortcut T = text, D = draw, S = select, Escape
+window.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+  if(e.key==='t'||e.key==='T') setTool('text');
+  if(e.key==='d'||e.key==='D') setTool('draw');
+  if(e.key==='s'||e.key==='S') setTool('select');
+  if(e.key==='Escape'){hideCtxMenu();commitTextEdit();}
+});
+
+// Color + brush
+document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');color=s.dataset.color;}));
+document.getElementById('brushSize')?.addEventListener('input',e=>brushW=+e.target.value);
+
+// ── Context menu ──────────────────────────────────────────────────────────────
+function showCtxMenu(screenX, screenY, obj){
+  selectedObj = obj;
+  ctxMenu.style.left = screenX+'px';
+  ctxMenu.style.top  = (screenY - 60)+'px';
+  ctxMenu.classList.add('visible');
+  justOpenedMenu = true;
+  redraw();
+}
+function hideCtxMenu(){
+  ctxMenu.classList.remove('visible');
+  if(selectedObj){selectedObj=null;redraw();}
+}
+document.getElementById('ctxEdit')?.addEventListener('click',()=>{
+  if(!selectedObj) return;
+  hideCtxMenu();
+  if(selectedObj.type==='text') startEditingText(selectedObj);
+  else startEditingDoodle(selectedObj);
+});
+document.getElementById('ctxDelete')?.addEventListener('click',async()=>{
+  if(!selectedObj) return;
+  const obj = selectedObj;
+  hideCtxMenu();
+  if(obj.posted){
+    await storageDelete(obj.id);
+    wallObjects = wallObjects.filter(o=>o.id!==obj.id);
+  } else {
+    draftObjects = draftObjects.filter(o=>o.id!==obj.id);
   }
-  setTimeout(initWallCanvas, 100);
-  window.addEventListener('resize', initWallCanvas);
+  redraw();
+  updateCount();
+});
 
-  function getWallPos(e) {
-    const r = wallCanvas.getBoundingClientRect();
-    const cx = e.clientX ?? (e.touches?.[0]?.clientX ?? 0);
-    const cy = e.clientY ?? (e.touches?.[0]?.clientY ?? 0);
-    return { x: cx-r.left, y: cy-r.top };
+// Close ctx menu ONLY on clicks that didn't just open it
+let justOpenedMenu = false;
+wallScreen.addEventListener('click', e=>{
+  if(justOpenedMenu){ justOpenedMenu=false; return; }
+  if(ctxMenu.classList.contains('visible') && !ctxMenu.contains(e.target)){
+    hideCtxMenu();
   }
+});
 
-  function hideHint() {
-    // hint stays visible always - it's greyed out and doesn't interfere
+// ── Text editing ──────────────────────────────────────────────────────────────
+function startTextAt(wx, wy){
+  // wx, wy are world coords. Convert back to screen position relative to wallScreen.
+  const r = wallScreen.getBoundingClientRect();
+  const cr = wCanvas.getBoundingClientRect();
+  // World → canvas pixel coords
+  const canvasX = wx * cam.scale + cam.x;
+  const canvasY = wy * cam.scale + cam.y;
+  // Canvas pixel → screen absolute → relative to wallScreen
+  const screenX = cr.left + canvasX - r.left;
+  const screenY = cr.top  + canvasY - r.top;
+
+  const fs = Math.max(14, brushW * 3);
+  textInput.style.fontSize = fs + 'px';
+  textInput.style.color    = color;
+  textEditor.style.left    = Math.max(2, Math.min(r.width - 120, screenX)) + 'px';
+  textEditor.style.top     = Math.max(2, Math.min(r.height - fs - 10, screenY - fs * 0.5)) + 'px';
+  textEditor.style.display = 'block';
+  textInput.value = '';
+  textInput.focus();
+  // Store world position for commit
+  textEditor.dataset.wx  = wx;
+  textEditor.dataset.wy  = wy;
+  textEditor.dataset.fs  = fs;
+  textEditor.dataset.col = color;
+  editingTextObj = null;
+}
+
+function startEditingText(obj){
+  editingTextObj = obj;
+  // Convert world coords to screen position relative to wallScreen
+  const r  = wallScreen.getBoundingClientRect();
+  const cr = wCanvas.getBoundingClientRect();
+  const canvasX = obj.x * cam.scale + cam.x;
+  const canvasY = (obj.y - (obj.textSize||18)) * cam.scale + cam.y;
+  const sx = Math.max(2, cr.left + canvasX - r.left);
+  const sy = Math.max(2, cr.top  + canvasY - r.top);
+  const fs = obj.textSize || 18;
+  textInput.style.fontSize = fs + 'px';
+  textInput.style.color    = obj.color;
+  textEditor.style.left    = sx + 'px';
+  textEditor.style.top     = sy + 'px';
+  textEditor.style.display = 'block';
+  textInput.value = obj.textContent || '';
+  textInput.focus();
+  textEditor.dataset.wx  = obj.x;
+  textEditor.dataset.wy  = obj.y;
+  textEditor.dataset.fs  = fs;
+  textEditor.dataset.col = obj.color;
+  // Remove from arrays while editing
+  if(obj.posted) wallObjects = wallObjects.filter(o=>o.id!==obj.id);
+  else           draftObjects = draftObjects.filter(o=>o.id!==obj.id);
+  redraw();
+}
+
+function startEditingDoodle(obj){
+  // Put doodle back as draft for re-drawing
+  if(obj.posted){
+    storageDelete(obj.id);
+    wallObjects = wallObjects.filter(o=>o.id!==obj.id);
+  } else {
+    draftObjects = draftObjects.filter(o=>o.id!==obj.id);
   }
+  // Recreate as draft
+  draftObjects.push({...obj, posted:false});
+  redraw();
+}
 
-  // Tool toggles
-  document.getElementById('toolDraw').addEventListener('click', () => {
-    currentTool = 'draw';
-    document.getElementById('toolDraw').classList.add('active');
-    document.getElementById('toolText').classList.remove('active');
-    wallScreen.style.cursor = 'crosshair';
-  });
-  document.getElementById('toolText').addEventListener('click', () => {
-    currentTool = 'text';
-    document.getElementById('toolText').classList.add('active');
-    document.getElementById('toolDraw').classList.remove('active');
-    wallScreen.style.cursor = 'text';
-  });
+function commitTextEdit(){
+  if(textEditor.style.display==='none') return;
+  const val = textInput.value.trim();
+  textEditor.style.display='none';
+  if(!val) return;
+  const wx  = parseFloat(textEditor.dataset.wx);
+  const wy  = parseFloat(textEditor.dataset.wy);
+  const fs  = parseFloat(textEditor.dataset.fs)||18;
+  const col = textEditor.dataset.col||color;
+  const obj = makeTextObj(wx, wy, val, col, fs);
+  if(editingTextObj && editingTextObj.posted){
+    // update
+    obj.id = editingTextObj.id;
+    obj.createdAt = editingTextObj.createdAt;
+    storageUpdate(obj.id, {textContent:val, x:wx, y:wy});
+    wallObjects.push(obj);
+  } else {
+    draftObjects.push(obj);
+  }
+  editingTextObj=null;
+  redraw();
+}
 
-  document.querySelectorAll('.swatch').forEach(s => {
-    s.addEventListener('click', () => {
-      document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
-      s.classList.add('active');
-      currentColor = s.dataset.color;
-    });
-  });
-  document.getElementById('brushSize').addEventListener('input', e => { brushSize = +e.target.value; });
+textInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();commitTextEdit();}
+  if(e.key==='Escape'){textEditor.style.display='none';editingTextObj=null;}
+});
+// Don't commit on blur immediately — wait 200ms so button clicks register
+textInput.addEventListener('blur',()=>setTimeout(()=>{if(textEditor.style.display!=='none')commitTextEdit();},200));
 
-  // Draw events — mouse
-  wallCanvas.addEventListener('mousedown', e => {
-    if (currentTool !== 'draw') return;
-    drawing = true;
-    const p = getWallPos(e);
-    lastX = p.x; lastY = p.y;
-    wCtx.beginPath(); wCtx.moveTo(p.x, p.y);
-    hideHint();
-  });
-  window.addEventListener('mousemove', e => {
-    if (!drawing || currentTool !== 'draw') return;
-    const p = getWallPos(e);
-    wCtx.lineTo(p.x, p.y);
-    wCtx.strokeStyle = currentColor; wCtx.lineWidth = brushSize;
-    wCtx.lineCap = 'round'; wCtx.lineJoin = 'round';
-    wCtx.stroke(); lastX = p.x; lastY = p.y;
-  });
-  window.addEventListener('mouseup', () => { drawing = false; });
+// ── Mouse / pointer events ────────────────────────────────────────────────────
+let mouseDownOnCanvas = false;
+let pointerMoved = false;
+let pointerDownPos = null;
 
-  // Draw events — touch
-  wallCanvas.addEventListener('touchstart', e => {
-    if (currentTool !== 'draw') return;
-    e.preventDefault(); drawing = true;
-    const p = getWallPos(e); lastX = p.x; lastY = p.y;
-    wCtx.beginPath(); wCtx.moveTo(p.x, p.y); hideHint();
-  }, { passive: false });
-  window.addEventListener('touchmove', e => {
-    if (!drawing || currentTool !== 'draw') return;
-    e.preventDefault();
-    const p = getWallPos(e);
-    wCtx.lineTo(p.x, p.y);
-    wCtx.strokeStyle = currentColor; wCtx.lineWidth = brushSize;
-    wCtx.lineCap = 'round'; wCtx.lineJoin = 'round';
-    wCtx.stroke(); lastX = p.x; lastY = p.y;
-  }, { passive: false });
-  window.addEventListener('touchend', () => { drawing = false; });
+wCanvas.addEventListener('mousedown', e=>{
+  mouseDownOnCanvas=true;
+  pointerMoved=false;
+  pointerDownPos={x:e.clientX,y:e.clientY};
+  if(tool==='draw'){
+    isDrawing=true;
+    const wp=screenToWorld(e.clientX,e.clientY);
+    currentDraftObj=makeDoodleObj(color, brushW);
+    currentDraftObj.points.push(wp);
+    draftObjects.push(currentDraftObj);
+    e.preventDefault(); // only prevent default for draw (stops text cursor)
+  }
+  // For select/text: don't preventDefault so normal click events still fire
+});
 
-  // Text tool — click on screen
-  wallScreen.addEventListener('click', e => {
-    if (currentTool !== 'text') return;
-    if (e.target.closest('.wall-posts-strip')) return; // don't trigger on posts
+window.addEventListener('mousemove',e=>{
+  if(!mouseDownOnCanvas) return;
+  if(pointerDownPos && (Math.abs(e.clientX-pointerDownPos.x)>3||Math.abs(e.clientY-pointerDownPos.y)>3)) pointerMoved=true;
+  if(tool==='draw'&&isDrawing&&currentDraftObj){
+    const wp=screenToWorld(e.clientX,e.clientY);
+    currentDraftObj.points.push(wp);
+    redraw();
+  }
+});
+
+window.addEventListener('mouseup',e=>{
+  if(!mouseDownOnCanvas) return;
+  mouseDownOnCanvas=false;
+  if(tool==='draw'){
+    isDrawing=false;
+    currentDraftObj=null;
+    redraw();
+    // Even in draw mode: short tap = check for hit on own object
+    if(!pointerMoved) handleTap(e.clientX, e.clientY);
+    return;
+  }
+  if(!pointerMoved) handleTap(e.clientX, e.clientY);
+});
+
+function handleTap(cx, cy){
+  // cx, cy = client coordinates
+  const wp = screenToWorld(cx, cy);
+  const obj = hitTest(wp.x, wp.y);
+
+  // Any tool: clicking own object shows Edit/Delete menu
+  if(obj && obj.authorId === VISITOR_ID){
     const r = wallScreen.getBoundingClientRect();
-    spawnTextInput(e.clientX - r.left, e.clientY - r.top);
-    hideHint();
-  });
-
-  function spawnTextInput(x, y) {
-    const inp = document.createElement('input');
-    inp.type = 'text';
-    inp.className = 'wall-text-input';
-    const fs = Math.max(14, brushSize * 3);
-    inp.style.cssText = `left:${x}px;top:${y}px;color:${currentColor};font-size:${fs}px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;`;
-    inp.placeholder = 'type & Enter ↵';
-    document.getElementById('wallMessages').appendChild(inp);
-    inp.focus();
-    function commitText() {
-      if (!inp.value.trim()) { inp.remove(); return; }
-      wCtx.font = `${fs}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif`;
-      wCtx.fillStyle = currentColor;
-      wCtx.fillText(inp.value.trim(), x, y + fs);
-      inp.remove();
-    }
-    inp.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter') commitText();
-      if (ev.key === 'Escape') inp.remove();
-    });
-    inp.addEventListener('blur', () => setTimeout(commitText, 150));
+    const menuX = Math.min(cx - r.left, r.width - 130);
+    const menuY = Math.max(70, cy - r.top - 10);
+    showCtxMenu(menuX, menuY, obj);
+    return;
   }
+  hideCtxMenu();
 
-  document.getElementById('clearMineBtn').addEventListener('click', () => {
-    wCtx.clearRect(0, 0, wallCanvas.width, wallCanvas.height);
-    document.getElementById('wallMessages').innerHTML = '';
-  });
+  // Text tool: clicking empty space → place text input AT the click point
+  if(tool === 'text'){
+    startTextAtScreen(cx, cy, wp.x, wp.y);
+  }
+}
 
-  document.getElementById('postBtn').addEventListener('click', async () => {
-    const btn = document.getElementById('postBtn');
+function startTextAtScreen(cx, cy, wx, wy){
+  // cx/cy = client coords of click; wx/wy = world coords
+  const r  = wallScreen.getBoundingClientRect();
+  const fs = Math.max(14, brushW * 3);
+  textInput.style.fontSize = fs + 'px';
+  textInput.style.color    = color;
+  // Position the input exactly at the click point, clamped inside screen
+  const sx = Math.max(2, Math.min(r.width - 160, cx - r.left));
+  const sy = Math.max(2, Math.min(r.height - fs - 10, cy - r.top - fs * 0.5));
+  textEditor.style.left    = sx + 'px';
+  textEditor.style.top     = sy + 'px';
+  textEditor.style.display = 'block';
+  textInput.value = '';
+  textInput.focus();
+  // Store WORLD position (used by commitTextEdit to render text at correct world coord)
+  textEditor.dataset.wx  = wx;
+  textEditor.dataset.wy  = wy + fs / cam.scale; // baseline offset in world units
+  textEditor.dataset.fs  = fs;
+  textEditor.dataset.col = color;
+  editingTextObj = null;
+}
 
-    // Commit any pending text inputs to canvas first
-    document.querySelectorAll('.wall-text-input').forEach(inp => {
-      if (inp.value.trim()) {
-        const x = parseFloat(inp.style.left);
-        const y = parseFloat(inp.style.top);
-        const fs = Math.max(14, brushSize * 3);
-        wCtx.font = `${fs}px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif`;
-        wCtx.fillStyle = inp.style.color || currentColor;
-        wCtx.fillText(inp.value.trim(), x, y + fs);
+// Canvas click — for text tool, delegate to handleTap via mouseup path
+// (don't double-fire; mouseup handles the tap logic)
+
+// ── Touch events ──────────────────────────────────────────────────────────────
+let touchStartTime=0;
+wCanvas.addEventListener('touchstart',e=>{
+  if(e.touches.length===2){
+    // Pinch start
+    const t0=e.touches[0],t1=e.touches[1];
+    pinchDist0=Math.hypot(t0.clientX-t1.clientX,t0.clientY-t1.clientY);
+    pinchCam0={...cam};
+    pointerMoved=true; // suppress tap on pinch
+    e.preventDefault();
+    return;
+  }
+  touchStartTime=Date.now();
+  pointerMoved=false;
+  const t=e.touches[0];
+  pointerDownPos={x:t.clientX,y:t.clientY};
+  if(tool==='draw'){
+    isDrawing=true;
+    const wp=screenToWorld(t.clientX,t.clientY);
+    currentDraftObj=makeDoodleObj(color,brushW);
+    currentDraftObj.points.push(wp);
+    draftObjects.push(currentDraftObj);
+  }
+  e.preventDefault();
+},{passive:false});
+
+wCanvas.addEventListener('touchmove',e=>{
+  if(e.touches.length===2){
+    e.preventDefault();
+    const t0=e.touches[0],t1=e.touches[1];
+    const dist=Math.hypot(t0.clientX-t1.clientX,t0.clientY-t1.clientY);
+    const factor=dist/(pinchDist0||dist);
+    const midX=(t0.clientX+t1.clientX)/2,midY=(t0.clientY+t1.clientY)/2;
+    const r=wCanvas.getBoundingClientRect();
+    const wx=midX-r.left,wy=midY-r.top;
+    const ns=Math.max(0.25,Math.min(8,pinchCam0.scale*factor));
+    cam.x=wx-(wx-pinchCam0.x)*(ns/pinchCam0.scale);
+    cam.y=wy-(wy-pinchCam0.y)*(ns/pinchCam0.scale);
+    cam.scale=ns;
+    redraw();
+    return;
+  }
+  if(e.touches.length===1){
+    const t=e.touches[0];
+    if(pointerDownPos&&(Math.abs(t.clientX-pointerDownPos.x)>5||Math.abs(t.clientY-pointerDownPos.y)>5)) pointerMoved=true;
+    if(tool==='draw'&&isDrawing&&currentDraftObj){
+      e.preventDefault();
+      const wp=screenToWorld(t.clientX,t.clientY);
+      currentDraftObj.points.push(wp);
+      redraw();
+    }
+  }
+},{passive:false});
+
+wCanvas.addEventListener('touchend',e=>{
+  if(e.changedTouches.length===1&&e.touches.length<2){
+    const t=e.changedTouches[0];
+    if(tool==='draw'){
+      isDrawing=false;currentDraftObj=null;redraw();
+      // Still check tap in draw mode for own-object click
+      if(!pointerMoved&&(Date.now()-touchStartTime)<400){
+        handleTap(t.clientX,t.clientY);
       }
-      inp.remove();
-    });
-
-    const pixels = wCtx.getImageData(0, 0, wallCanvas.width, wallCanvas.height).data;
-    const hasContent = pixels.some((v, i) => i % 4 === 3 && v > 0);
-    if (!hasContent) { btn.textContent = 'draw something first ✍️'; setTimeout(() => btn.textContent = 'Post ✦', 1800); return; }
-
-    btn.textContent = '...'; btn.disabled = true;
-
-    const post = {
-      id: genId(), visitor_id: visitorId,
-      drawing: wallCanvas.toDataURL(),
-      created_at: new Date().toISOString()
-    };
-
-    await dbInsert(post);
-    wallPosts = await dbFetch();
-    renderPosts();
-
-    wCtx.clearRect(0, 0, wallCanvas.width, wallCanvas.height);
-    document.getElementById('wallMessages').innerHTML = '';
-
-    btn.textContent = '✓ posted!';
-    setTimeout(() => { btn.textContent = 'Post ✦'; btn.disabled = false; }, 2000);
-  });
-
-  function renderPosts() {
-    const strip = document.getElementById('wallPostsStrip');
-    const cnt = document.getElementById('wallCount');
-
-    if (!wallPosts.length) {
-      strip.innerHTML = '';
-      if (cnt) cnt.textContent = 'be the first ✨';
+      pinchDist0=0;
       return;
     }
-
-    strip.innerHTML = wallPosts.map(post => {
-      const own = post.visitor_id === visitorId;
-      return `<div class="strip-post${own ? ' own' : ''}" data-id="${post.id}">
-        <img src="${post.drawing}" alt="doodle" loading="lazy">
-        ${own ? `<div class="strip-actions">
-          <button class="strip-btn edit-btn" data-id="${post.id}">Edit</button>
-          <button class="strip-btn delete-btn" data-id="${post.id}">Delete</button>
-        </div>` : ''}
-        <span class="strip-time">${timeAgo(post.created_at)}</span>
-      </div>`;
-    }).join('');
-
-    strip.querySelectorAll('.delete-btn').forEach(btn => {
-      btn.addEventListener('click', async e => {
-        e.stopPropagation();
-        if (!confirm('delete your post?')) return;
-        await dbDelete(btn.dataset.id);
-        wallPosts = wallPosts.filter(p => p.id !== btn.dataset.id);
-        renderPosts();
-      });
-    });
-
-    strip.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', async e => {
-        e.stopPropagation();
-        const post = wallPosts.find(p => p.id === btn.dataset.id);
-        if (!post) return;
-        await dbDelete(btn.dataset.id);
-        wallPosts = wallPosts.filter(p => p.id !== btn.dataset.id);
-        const im = new Image(); im.src = post.drawing;
-        im.onload = () => { wCtx.clearRect(0,0,wallCanvas.width,wallCanvas.height); wCtx.drawImage(im,0,0); };
-        renderPosts();
-      });
-    });
-
-    if (cnt) cnt.textContent = `${wallPosts.length} mark${wallPosts.length!==1?'s':''} left ✦`;
-  }
-
-  // ── CERTIFICATES STACKING SLIDER ─────────────────────────────────────────
-  const slides = document.querySelectorAll('.cert-slide');
-  let certCurrent = slides.length - 1; // top card index
-
-  function updateCerts() {
-    const total = slides.length;
-    slides.forEach((slide, i) => {
-      const offset = (i - certCurrent + total) % total;
-      slide.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease, z-index 0s';
-      if (offset === 0) {
-        // Active — front
-        slide.style.transform = 'translateX(0) translateY(0) rotate(0deg) scale(1)';
-        slide.style.opacity = '1';
-        slide.style.zIndex = total;
-        slide.classList.add('active');
-      } else if (offset === 1) {
-        slide.style.transform = 'translateX(10px) translateY(8px) rotate(1.5deg) scale(0.97)';
-        slide.style.opacity = '0.75';
-        slide.style.zIndex = total - 1;
-        slide.classList.remove('active');
-      } else if (offset === 2) {
-        slide.style.transform = 'translateX(20px) translateY(16px) rotate(3deg) scale(0.94)';
-        slide.style.opacity = '0.5';
-        slide.style.zIndex = total - 2;
-        slide.classList.remove('active');
-      } else {
-        slide.style.transform = 'translateX(28px) translateY(22px) rotate(4deg) scale(0.91)';
-        slide.style.opacity = '0.25';
-        slide.style.zIndex = total - 3;
-        slide.classList.remove('active');
-      }
-    });
-  }
-  updateCerts();
-
-  document.getElementById('certNext')?.addEventListener('click', () => {
-    certCurrent = (certCurrent + 1) % slides.length;
-    updateCerts();
-  });
-  document.getElementById('certPrev')?.addEventListener('click', () => {
-    certCurrent = (certCurrent - 1 + slides.length) % slides.length;
-    updateCerts();
-  });
-
-  // Swipe support for certs
-  let certTouchX = 0;
-  document.getElementById('certsStack')?.addEventListener('touchstart', e => { certTouchX = e.touches[0].clientX; }, { passive: true });
-  document.getElementById('certsStack')?.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - certTouchX;
-    if (Math.abs(dx) > 40) {
-      if (dx < 0) certCurrent = (certCurrent + 1) % slides.length;
-      else certCurrent = (certCurrent - 1 + slides.length) % slides.length;
-      updateCerts();
+    if(!pointerMoved&&(Date.now()-touchStartTime)<500){
+      handleTap(t.clientX,t.clientY);
     }
-  });
-
-  // ── SKILLS PLAYGROUND ────────────────────────────────────────────────────
-  const skillLogos = [
-    { name: 'Python',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-    { name: 'Java',       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-    { name: 'C++',        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg' },
-    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-    { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-    { name: 'R',          icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg' },
-    { name: 'React',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-    { name: 'HTML5',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-    { name: 'CSS3',       icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
-    { name: 'Node.js',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-    { name: 'Spring',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-    { name: 'Flask',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg' },
-    { name: 'MySQL',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-    { name: 'MongoDB',    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-    { name: 'Git',        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-    { name: 'Docker',     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-    { name: 'Linux',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
-    { name: 'Azure',      icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' },
-  ];
-
-  const playground = document.getElementById('skillsPlayground');
-  if (playground) {
-    skillLogos.forEach((skill, idx) => {
-      const el = document.createElement('div');
-      el.className = 'skill-float';
-      // Random placement within card bounds (will be recalculated after layout)
-      const angle = (Math.random() - 0.5) * 12;
-      el.style.cssText = `
-        left: ${8 + Math.random() * 78}%;
-        top: ${8 + Math.random() * 75}%;
-        transform: rotate(${angle}deg);
-        animation-delay: ${idx * 0.06}s;
-      `;
-      el.innerHTML = `<img src="${skill.icon}" alt="${skill.name}" draggable="false"><span>${skill.name}</span>`;
-
-      // Drag logic
-      let isDragging = false, startX, startY, origLeft, origTop;
-      function startDrag(cx, cy) {
-        isDragging = true;
-        startX = cx; startY = cy;
-        const rect = playground.getBoundingClientRect();
-        origLeft = (parseFloat(el.style.left) / 100) * rect.width;
-        origTop  = (parseFloat(el.style.top)  / 100) * rect.height;
-        el.style.transition = 'none';
-        el.style.zIndex = '100';
-        el.style.transform = `rotate(${angle}deg) scale(1.1)`;
-      }
-      function moveDrag(cx, cy) {
-        if (!isDragging) return;
-        const rect = playground.getBoundingClientRect();
-        const newLeft = Math.max(0, Math.min(rect.width  - 80, origLeft + (cx - startX)));
-        const newTop  = Math.max(0, Math.min(rect.height - 80, origTop  + (cy - startY)));
-        el.style.left = (newLeft / rect.width  * 100) + '%';
-        el.style.top  = (newTop  / rect.height * 100) + '%';
-      }
-      function endDrag() {
-        if (!isDragging) return;
-        isDragging = false;
-        el.style.zIndex = '';
-        el.style.transform = `rotate(${angle}deg) scale(1)`;
-      }
-      el.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
-      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
-      window.addEventListener('mouseup', endDrag);
-      el.addEventListener('touchstart', e => { e.preventDefault(); startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
-      window.addEventListener('touchmove', e => { if (isDragging) moveDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      window.addEventListener('touchend', endDrag);
-
-      playground.appendChild(el);
-    });
   }
+  pinchDist0=0;
+});
 
-  // ── BLOGS / FINDER ────────────────────────────────────────────────────────
-  const blogPosts = [
-    {
-      folder: 'thoughts',
-      files: [
-        { name: 'why_cs.txt', content: `why computer science?\n\npeople always ask — why cs? the honest answer: i didn't fully know when i started. i thought i liked logic puzzles and that was probably enough.\n\nbut somewhere between my first segfault and debugging a race condition at 2am, i realized i wasn't just doing homework. i was actually building things. things that could move, respond, remember.\n\nthat feeling didn't leave.\n\n— Zia` },
-        { name: 'on_learning.txt', content: `on learning things the hard way\n\nthere's a specific kind of satisfaction that comes from being completely lost, spending three hours reading documentation, and then finally having something work.\n\nit's not efficient. it's kind of painful. but i think that's the only way i actually remember anything.\n\nif it came easy, i probably didn't earn it.\n\n— Zia` },
-      ]
-    },
-    {
-      folder: 'tech',
-      files: [
-        { name: 'ai_feelings.txt', content: `my complicated feelings about ai\n\ni'm studying computer science during the most interesting (and unsettling) moment in tech history. AI is doing things we said it couldn't five years ago. it writes code. it passes exams. it does my homework better than me sometimes.\n\nand i'm going into this field anyway.\n\nmaybe that's naive. or maybe that's exactly the right time to be here.\n\n— Zia` },
-        { name: 'first_internship.txt', content: `what nobody tells you about your first internship\n\nyou'll spend the first week just reading code someone else wrote and feeling like you understand none of it. that's normal.\n\nyou'll have a PR reviewed and realize you named a variable something embarrassing. that's also normal.\n\nbut then one day something you built actually runs in production and it feels genuinely unreal.\n\nworth it.\n\n— Zia` },
-      ]
-    },
-    {
-      folder: 'life',
-      files: [
-        { name: 'volunteering.txt', content: `on volunteering\n\ni volunteer with kids, older adults, and sometimes animals. people think it's altruistic but honestly it's also selfish — in the best way.\n\nspending time with people who have completely different perspectives than you forces you out of your own head. an 80-year-old's advice about patience has fixed more of my problems than any productivity podcast.\n\n— Zia` },
-        { name: 'side_quests.txt', content: `real life side quests\n\nmy unofficial life policy: say yes to weird things that don't obviously help your career.\n\nlearn to bake bread at midnight. drive somewhere you've never been. take a class in something you're bad at.\n\nthese aren't distractions. they're data points about who you are.\n\n— Zia` },
-      ]
-    },
-    {
-      folder: 'misc_notes',
-      files: [
-        { name: 'winnipeg.txt', content: `winnipeg\n\neverybody warned me about the winters. they were right. -40 is a different kind of cold — the kind that turns your breath into ice before it leaves your face.\n\nbut also: the people are genuinely kind in a way that city people sometimes aren't. and the sunsets over the flat horizon are honestly something.\n\nstill wearing four layers. still here.\n\n— Zia` },
-        { name: 'txj_diary.txt', content: `working retail\n\ni took a part-time job in retail to learn people skills. my cs degree does not teach you how to de-escalate someone who is very upset about a return policy.\n\nbut i have learned: most people just want to feel heard. that's it. that's the whole job.\n\napplicable everywhere, it turns out.\n\n— Zia` },
-      ]
-    },
-  ];
+// ── Clear draft ───────────────────────────────────────────────────────────────
+document.getElementById('clearBtn')?.addEventListener('click',()=>{
+  draftObjects=[];
+  currentDraftObj=null;
+  isDrawing=false;
+  selectedObj=null;
+  hideCtxMenu();
+  redraw();
+});
 
-  const blogsDesktop = document.getElementById('blogsDesktop');
-  const blogViewer = document.getElementById('blogViewer');
-  const blogViewerBody = document.getElementById('blogViewerBody');
-  const blogFilename = document.getElementById('blogFilename');
+// ── POST — lock draft objects in-place ────────────────────────────────────────
+document.getElementById('postBtn')?.addEventListener('click',async()=>{
+  // Commit any pending text
+  commitTextEdit();
+  await new Promise(r=>setTimeout(r,50)); // let commit settle
 
-  if (blogsDesktop) {
-    blogPosts.forEach((folder, fi) => {
-      const folderEl = document.createElement('div');
-      folderEl.className = 'blog-folder';
-      folderEl.innerHTML = `
-        <div class="blog-folder-icon">
-          <svg width="52" height="44" viewBox="0 0 52 44" fill="none">
-            <path d="M2 10C2 7.79 3.79 6 6 6H20L25 12H46C48.21 12 50 13.79 50 16V38C50 40.21 48.21 42 46 42H6C3.79 42 2 40.21 2 38V10Z" fill="#1a1a1a" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <span class="blog-folder-name">${folder.folder}</span>
-        <div class="blog-folder-files" id="folderFiles-${fi}"></div>
-      `;
-      const filesContainer = folderEl.querySelector(`#folderFiles-${fi}`);
-
-      folder.files.forEach(file => {
-        const fileEl = document.createElement('div');
-        fileEl.className = 'blog-file';
-        fileEl.innerHTML = `
-          <div class="blog-file-icon">
-            <svg width="28" height="34" viewBox="0 0 28 34" fill="none">
-              <path d="M4 2H18L26 10V30C26 31.1 25.1 32 24 32H4C2.9 32 2 31.1 2 30V4C2 2.9 2.9 2 4 2Z" fill="#0d0d0d" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <path d="M18 2L26 10H20C18.9 10 18 9.1 18 8V2Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-              <line x1="7" y1="15" x2="21" y2="15" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <line x1="7" y1="19" x2="21" y2="19" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <line x1="7" y1="23" x2="16" y2="23" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-            </svg>
-          </div>
-          <span class="blog-file-name">${file.name}</span>
-        `;
-        fileEl.addEventListener('click', e => {
-          e.stopPropagation();
-          openBlog(file);
-        });
-        filesContainer.appendChild(fileEl);
-      });
-
-      // Toggle folder open/close
-      let open = false;
-      folderEl.querySelector('.blog-folder-icon').addEventListener('click', e => {
-        e.stopPropagation();
-        open = !open;
-        folderEl.classList.toggle('open', open);
-      });
-      folderEl.addEventListener('dblclick', () => {
-        open = !open;
-        folderEl.classList.toggle('open', open);
-      });
-
-      blogsDesktop.appendChild(folderEl);
-    });
+  if(!draftObjects.length){
+    const btn=document.getElementById('postBtn');
+    if(btn){btn.textContent='nothing to post!';setTimeout(()=>btn.textContent='Post ✦',1800);}
+    return;
   }
+  const btn=document.getElementById('postBtn');
+  if(btn){btn.textContent='...';btn.disabled=true;}
 
-  function openBlog(file) {
-    if (!blogViewer) return;
-    blogFilename.textContent = file.name;
-    blogViewerBody.textContent = file.content;
-    blogViewer.classList.add('open');
+  // Save each draft object as a posted object
+  for(const obj of draftObjects){
+    const posted={...obj, posted:true};
+    await storageInsert(posted);
+    wallObjects.push(posted);
   }
+  draftObjects=[];
+  currentDraftObj=null;
+  redraw();
+  updateCount();
+  if(btn){btn.textContent='posted! ✦';setTimeout(()=>{btn.textContent='Post ✦';btn.disabled=false;},2000);}
+});
 
-  document.getElementById('blogClose')?.addEventListener('click', () => {
-    blogViewer?.classList.remove('open');
-  });
-  blogViewer?.addEventListener('click', e => {
-    if (e.target === blogViewer) blogViewer.classList.remove('open');
-  });
+// ── Count display (no UI element, just internal) ───────────────────────────────
+function updateCount(){ /* count tracked internally */ }
 
-  async function initWall() {
-    wallPosts = await dbFetch();
-    renderPosts();
-  }
-  initWall();
+// ── Load from storage ─────────────────────────────────────────────────────────
+async function loadWall(){
+  const data = await storageFetch();
+  wallObjects = data.filter(o=>o && o.type && o.posted);
+  redraw();
+}
+loadWall();
+
+
 
 }); // end DOMContentLoaded
 </script>
+
+</body>
+</html>
