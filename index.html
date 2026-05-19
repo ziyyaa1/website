@@ -127,7 +127,7 @@
         <div class="tech-stack"><span>C++</span><span>SFML</span></div>
       </div>
       <div class="project-card">
-        <img src="assets/project7.jpg" alt="ThreadTalk" class="project-img">
+        <img src="assets/project7.webp" alt="ThreadTalk" class="project-img">
         <h3 class="project-title">ThreadTalk</h3>
         <p class="project-desc">Multithreaded HTTP/1.1 server handling multiple simultaneous clients. Real-time messaging and auth web interface.</p>
         <div class="tech-stack"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
@@ -240,10 +240,6 @@
         <span class="cert-h-year">January 2025</span>
         <div class="cert-h-tag">Certified</div>
       </div>
-    </div>
-    <div class="certs-nav">
-      <button class="certs-arrow" id="certPrev">&#8592;</button>
-      <button class="certs-arrow" id="certNext">&#8594;</button>
     </div>
   </div>
 </section>
@@ -430,86 +426,6 @@ const la=document.querySelector('.left-arrow'),ra=document.querySelector('.right
 if(la)la.addEventListener('click',()=>{if(cur>0){cur--;uc();}});
 if(ra)ra.addEventListener('click',()=>{if(cur<crds.length-1){cur++;uc();}});
 
-// ── CERTIFICATES: horizontal row → stack right-onto-left on forward press ────
-// All N cards start in a flex row side by side.
-// → : the RIGHTMOST visible card animates to pile on top of card[N-1] (rightmost position).
-// ← : top of stack pops back out to its original flex position.
-// card[N-1] is always the "anchor" — it never leaves, stack builds on top of it.
-// stackedCount = 0..N-1. When stackedCount=k, cards 0..(N-1-k) are in flex, cards (N-k)..(N-1) are stacked.
-
-const hCards = Array.from(document.querySelectorAll('.cert-card-h'));
-const CERT_N = hCards.length;
-let certStack = 0; // how many have been pushed onto the right-side stack
-
-function layoutCerts(){
-  const row = document.getElementById('certsRow');
-  if(!row) return;
-  row.style.position = 'relative';
-
-  // Cards in the stack sit at the position of hCards[CERT_N-1]
-  // We need its left offset relative to the row
-  // Use the last card's natural position for the anchor
-  const lastCard = hCards[CERT_N - 1];
-
-  hCards.forEach((card, i) => {
-    card.style.transition = 'transform 0.52s cubic-bezier(.4,0,.2,1), opacity 0.52s';
-    // Is this card in the stack?
-    // Stack contains the top (certStack) cards from the RIGHT: indices N-certStack .. N-1
-    const stackIndex = CERT_N - 1 - i; // 0 = rightmost card, increases leftward
-    const isStacked = stackIndex < certStack;
-
-    if(isStacked){
-      // depth from top: 0 = most recently pushed (top), certStack-1 = oldest (bottom = anchor card)
-      const depthFromTop = certStack - 1 - stackIndex;
-      card.style.position = 'absolute';
-      card.style.top = '0';
-      card.style.right = '0';
-      card.style.left = 'auto';
-      card.style.width = (lastCard.offsetWidth || 220) + 'px';
-      card.style.flex = 'none';
-      card.style.transform = `translateY(${-depthFromTop * 6}px) scale(${1 - depthFromTop * 0.03})`;
-      card.style.opacity = depthFromTop === 0 ? '1' : depthFromTop === 1 ? '0.6' : depthFromTop === 2 ? '0.38' : '0.18';
-      card.style.zIndex = 80 + (certStack - depthFromTop);
-      card.style.pointerEvents = depthFromTop === 0 ? 'all' : 'none';
-    } else {
-      // Normal flex spread card
-      card.style.position = 'relative';
-      card.style.width = '';
-      card.style.right = '';
-      card.style.left = '';
-      card.style.flex = '1';
-      card.style.transform = 'translateY(0) scale(1)';
-      card.style.opacity = '1';
-      card.style.zIndex = '10';
-      card.style.pointerEvents = 'all';
-    }
-  });
-
-  // Shrink the row's right padding so stacked area doesn't leave gap
-  // (lastCard stays in layout as the anchor — it's always "stacked" when certStack >= 1 so it becomes absolute)
-  // Re-calc: always keep the lastCard space reserved via min-width on row
-  row.style.minHeight = (lastCard.offsetHeight || 200) + 'px';
-}
-
-setTimeout(layoutCerts, 120);
-window.addEventListener('resize', layoutCerts);
-
-document.getElementById('certNext')?.addEventListener('click', () => {
-  if(certStack < CERT_N - 1){ certStack++; layoutCerts(); }
-});
-document.getElementById('certPrev')?.addEventListener('click', () => {
-  if(certStack > 0){ certStack--; layoutCerts(); }
-});
-let certTx = 0;
-const certsRow = document.getElementById('certsRow');
-certsRow?.addEventListener('touchstart', e => { certTx = e.touches[0].clientX; }, { passive: true });
-certsRow?.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - certTx;
-  if(Math.abs(dx) > 40){
-    if(dx < 0) document.getElementById('certNext')?.click();
-    else document.getElementById('certPrev')?.click();
-  }
-});
 
 // Skills playground
 const skillLogos=[
